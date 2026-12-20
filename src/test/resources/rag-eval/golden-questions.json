@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "description": "Golden questions for the knowledge-base RAG. 'answerable' questions must be answered from the named source and must retrieve a chunk containing at least one expected phrase. Out-of-scope questions must retrieve nothing above the similarity threshold and must be declined. Expected phrases are copied from src/main/resources/docs and are checked against the real chunking by GoldenSetTest, so editing a doc cannot silently invalidate this file.",
+  "questions": [
+    {
+      "id": "C1", "answerable": true,
+      "question": "Which reservation statuses count toward a guest's comp night usage?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["Reservations with status Completed or Future are counted", "Cancelled reservations are excluded"],
+      "referenceAnswer": "Completed and Future reservations count. Cancelled reservations are excluded. No-Show reservations can optionally be included through a per-rule 'Include No Shows' checkbox."
+    },
+    {
+      "id": "C2", "answerable": true,
+      "question": "What does the guest see on the booking engine once their comp allotment is used up?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["control segment BAR rate", "No error message is shown to the guest"],
+      "referenceAnswer": "The guest sees the control segment BAR rate, or the public BAR rate if there is no control segment BAR rate. No error message is shown; the comp rate simply does not appear."
+    },
+    {
+      "id": "C3", "answerable": true,
+      "question": "In what order are the five comp restriction rules evaluated?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["evaluated in the order below", "Gap Night Restrictions"],
+      "referenceAnswer": "Lead time first, then maximum comp nights per month, per week, maximum rooms per day, and gap night restrictions last. A guest must pass all applicable rules."
+    },
+    {
+      "id": "C4", "answerable": true,
+      "question": "A segment allows 10 comp nights per month and the guest already has 9 in April. They search 2 nights. What happens?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["Qualifies for 1 comp night"],
+      "referenceAnswer": "The guest qualifies for 1 comp night, and the second night shows the control segment BAR rate."
+    },
+    {
+      "id": "C5", "answerable": true,
+      "question": "Can comp restrictions be set by loyalty tier?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["Comp restrictions by loyalty tier"],
+      "referenceAnswer": "No. Comp restrictions by loyalty tier are not supported; they currently apply only by control segment."
+    },
+    {
+      "id": "C6", "answerable": true,
+      "question": "What happens to a player's comp usage when they move to a different control segment?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["comp usage follows them across control segment changes"],
+      "referenceAnswer": "Their comp usage follows them. Prior bookings still count, so a player with 3 comp nights booked under one segment would not qualify for more under a new segment that also has a 3-night maximum."
+    },
+    {
+      "id": "C7", "answerable": true,
+      "question": "Why do comp restrictions exist, and which problems do they solve?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["Comp abuse", "PMS lock-in"],
+      "referenceAnswer": "They stop the PMS rejecting a reservation after the guest already has a confirmation, which causes comp abuse, and they remove PMS lock-in because comp eligibility logic is owned by the CRS. Limits are enforced before a confirmation is issued."
+    },
+    {
+      "id": "C8", "answerable": true,
+      "question": "Is the comp restriction feature turned on by default?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["it is disabled by default"],
+      "referenceAnswer": "No. It is disabled by default and must be explicitly enabled on the Loyalty Settings page."
+    },
+    {
+      "id": "M1", "answerable": true,
+      "question": "What is a multi-rate booking?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["different rate plans are applied to different nights of the same stay"],
+      "referenceAnswer": "A reservation where different rate plans are applied to different nights of the same stay, for example an offer for the nights it covers and BAR for the rest."
+    },
+    {
+      "id": "M2", "answerable": true,
+      "question": "Which channels support multi-rate booking?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["PolyAI Agent", "CRS Call Center"],
+      "referenceAnswer": "The CRS Booking Engine (fully supported), the CRS Call Center, and the PolyAI Agent."
+    },
+    {
+      "id": "M3", "answerable": true,
+      "question": "Which request flag must be set for a multi-rate combination to be created?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["IncludeAvailableRoomsOnly = true"],
+      "referenceAnswer": "IncludeAvailableRoomsOnly must be true. The Call Center caller sets it; for PolyAI it is always true, enforced at the API gateway."
+    },
+    {
+      "id": "M4", "answerable": true,
+      "question": "What does hasMultiRatePlans true mean in the availability response?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["different rate codes are applied to different nights"],
+      "referenceAnswer": "Different rate codes are applied to different nights; the rateCode in each nightlyRates entry shows which rate plan applies to that night."
+    },
+    {
+      "id": "M5", "answerable": true,
+      "question": "What must the taxAndPolicyDetails request contain for a multi-rate stay?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["isMultiRate: true", "dateRatePlanPairs"],
+      "referenceAnswer": "isMultiRate set to true, a dateRatePlanPairs array with the date and rateCode for each night, and a nightlyRates array with the amount for each night."
+    },
+    {
+      "id": "M6", "answerable": true,
+      "question": "Are package add-ons honoured on a multi-rate booking?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["package add-ons are ignored"],
+      "referenceAnswer": "No. Package add-ons are ignored when the rate plan is a multi-rate combination, across channels."
+    },
+    {
+      "id": "M7", "answerable": true,
+      "question": "Can a property switch multi-rate availability off without a deployment?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["disable multi-rate availability at any time via the property settings page"],
+      "referenceAnswer": "Yes. A property can disable multi-rate availability at any time on the property settings page, with no deployment."
+    },
+    {
+      "id": "M8", "answerable": true,
+      "question": "Why can a call center agent not edit individual nights of a partially available stay?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["the nightly rates are locked"],
+      "referenceAnswer": "Once a multi-rate combination is selected the nightly rates are locked. The isMultiRatePlan flag on the nightly rate makes the Call Center UI block changes; the agent can only select the whole combination."
+    },
+    {
+      "id": "L1", "answerable": true,
+      "question": "Where are loyalty offers cached after they are read?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["Two cache layers"],
+      "referenceAnswer": "Two layers: S3, holding the raw GetOfferInfoResponse keyed by playerTokenId, and an in-memory PlayerDto inside PlayerMap."
+    },
+    {
+      "id": "L2", "answerable": true,
+      "question": "Which loyalty providers do not use the reserveOffer API?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["Boyd does not use the reserveOffer API"],
+      "referenceAnswer": "Boyd (BoydCRSService) and the InternalGuestProfileService. Boyd offers are read and cached, but there is no external redeem or void call."
+    },
+    {
+      "id": "L3", "answerable": true,
+      "question": "What happens if the offer redeem call fails while a reservation is being created?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["RedeemOfferTransactionException", "the reservation is not created"],
+      "referenceAnswer": "A RedeemOfferTransactionException is thrown, reservationService.reserve() is never called, so the reservation is not created, and the failure code is mapped to the frontend response."
+    },
+    {
+      "id": "L4", "answerable": true,
+      "question": "What happens if saving the reservation fails after the offer was already redeemed?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["void the already-redeemed offer"],
+      "referenceAnswer": "The catch block calls unReserveOffers to void the already-redeemed offer (a compensating action), then rethrows so the reservation does not complete."
+    },
+    {
+      "id": "L5", "answerable": true,
+      "question": "Why is the offer redeemed before the reservation is saved?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["Redeem first", "before the reservation is persisted"],
+      "referenceAnswer": "It is a manual saga rather than a database transaction. Redeeming first means a failed redeem prevents the reservation from being created at all, and a later failure is undone by a compensating void."
+    },
+    {
+      "id": "L6", "answerable": true,
+      "question": "What happens to redeemed offers when a reservation is cancelled later?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["notifyUnReserveOffers"],
+      "referenceAnswer": "Cancellation calls notifyUnReserveOffers, which calls unReserveOffers to void the offers through the external unReserveOffer API."
+    },
+    {
+      "id": "L7", "answerable": true,
+      "question": "When does the system treat a reserve offer response as successful?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["only if every ReserveOffersStatus.success == true"],
+      "referenceAnswer": "Only if every ReserveOffersStatus.success is true, and point redemption succeeded if it was requested. Otherwise it maps to an internal failure code."
+    },
+    {
+      "id": "C9", "answerable": true,
+      "question": "What does the Include No Shows checkbox on a comp rule do?",
+      "expectedSources": ["comp-restrictions.md"],
+      "expectedPhrases": ["Include No Shows"],
+      "referenceAnswer": "It lets a rule optionally count No-Show reservations when working out comp night usage."
+    },
+    {
+      "id": "M9", "answerable": true,
+      "question": "What is the endpoint path of the availability API?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["/demo/availability.json"],
+      "referenceAnswer": "/demo/availability.json"
+    },
+    {
+      "id": "M10", "answerable": true,
+      "question": "What does the isMultiRatePlan flag on a nightlyRate object do in the call center?",
+      "expectedSources": ["multi-rate-bookings.md"],
+      "expectedPhrases": ["the isMultiRatePlan flag on the nightlyRate object"],
+      "referenceAnswer": "When it is true, the CRS Call Center UI locks that nightly rate so the agent cannot modify it."
+    },
+    {
+      "id": "L8", "answerable": true,
+      "question": "What does RedeemOfferTransactionException mean?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["RedeemOfferTransactionException"],
+      "referenceAnswer": "It is thrown when the external reserveOffer redeem call fails. reservationService.reserve() is then never called, so the reservation is not created."
+    },
+    {
+      "id": "L9", "answerable": true,
+      "question": "Which internal code means the offer id was already redeemed?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["RESERVE_OFFER_ID_ALREADY_REDEEMED"],
+      "referenceAnswer": "RESERVE_OFFER_ID_ALREADY_REDEEMED"
+    },
+    {
+      "id": "L10", "answerable": true,
+      "question": "Which endpoint does AristocratOasisService use to redeem an offer?",
+      "expectedSources": ["loyalty_redeem_flow.md"],
+      "expectedPhrases": ["/players/{accountId}/offers/redeem"],
+      "referenceAnswer": "POST /players/{accountId}/offers/redeem"
+    },
+    {
+      "id": "N1", "answerable": false,
+      "question": "What is the capital of France?"
+    },
+    {
+      "id": "N2", "answerable": false,
+      "question": "What time is breakfast served at the resort?"
+    },
+    {
+      "id": "N3", "answerable": false,
+      "question": "How do I reset my password for the booking engine?"
+    },
+    {
+      "id": "N4", "answerable": false,
+      "question": "Which payment processors does the checkout support?"
+    },
+    {
+      "id": "N5", "answerable": false,
+      "question": "Who won the last football world cup?"
+    }
+  ]
+}

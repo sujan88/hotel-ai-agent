@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Property Pulse | CRS Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root{--font-display:'Newsreader',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;--jade:#057a50;--jade-light:#cef3e5;--sapphire:#406cc2;--sapphire-light:#d9e9ff;--amber:#f59e0b;--amber-light:#fef3c7;--red:#ef4444;--red-light:#fee2e2;--charcoal:#1e1e1e;--muted:#6b7280;--border:#e5e7eb;--bg:#f8fafc;--card:#fff;--sidebar-bg:#1a2332}
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%;font-family:var(--font-body);font-size:14px;color:var(--charcoal);background:var(--bg);-webkit-font-smoothing:antialiased}
+        .shell{display:grid;grid-template-columns:240px 1fr 420px;height:100vh;overflow:hidden}
+        .sidebar{background:var(--sidebar-bg);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid rgba(255,255,255,.05)}
+        .sidebar__brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+        .sidebar__wordmark{font-family:var(--font-display);font-weight:200;font-size:22px;color:#fff}
+        .sidebar__wordmark em{color:#82b7ff;font-style:normal}
+        .sidebar__product{margin-top:4px;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+        .agent-switcher{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .agent-tab{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);text-decoration:none;transition:background .12s}
+        .agent-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+        .agent-tab.active{background:rgba(64,108,194,.2);color:#82b7ff;border:1px solid rgba(130,183,255,.2)}
+        .sidebar__section{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .sidebar__eyebrow{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px}
+        .ctrl-select{width:100%;padding:8px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:var(--font-body);font-size:12px;outline:none;cursor:pointer}
+        .ctrl-select option{background:#2a2a2a;color:#fff}
+        .refresh-btn{width:100%;padding:10px;background:linear-gradient(135deg,#5bd6aa,#057a50);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .12s}
+        .refresh-btn:hover{opacity:.85}
+        .last-updated{margin-top:8px;font-size:11px;color:rgba(255,255,255,.3);text-align:center}
+        .sidebar__about{font-size:11px;line-height:1.6;color:rgba(255,255,255,.3)}
+        .sidebar__footer{margin-top:auto}
+        .main{overflow-y:auto;padding:28px 32px}
+        .loading{display:flex;align-items:center;justify-content:center;height:100%;font-size:15px;color:var(--muted)}
+        .dashboard{display:flex;flex-direction:column;gap:24px}
+        .dash-header{display:flex;align-items:baseline;justify-content:space-between}
+        .dash-title{font-family:var(--font-display);font-size:26px;font-weight:300;color:var(--charcoal)}
+        .dash-subtitle{font-size:12px;color:var(--muted)}
+        .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+        .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+        .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+        .kpi-card.green::before{background:var(--jade)}
+        .kpi-card.blue::before{background:var(--sapphire)}
+        .kpi-card.amber::before{background:var(--amber)}
+        .kpi-card.red::before{background:var(--red)}
+        .kpi-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+        .kpi-value{font-size:28px;font-weight:700;color:var(--charcoal);line-height:1.1}
+        .kpi-delta{display:inline-flex;align-items:center;gap:3px;margin-top:6px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600}
+        .kpi-delta.up{background:var(--jade-light);color:var(--jade)}
+        .kpi-delta.down{background:var(--red-light);color:var(--red)}
+        .kpi-delta.neutral{background:#f3f4f6;color:var(--muted)}
+        .kpi-sub{font-size:11px;color:var(--muted);margin-top:4px}
+        .section-title{font-size:14px;font-weight:600;color:var(--charcoal);margin-bottom:12px}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+        .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+        .bar-label{width:110px;font-size:12px;font-weight:500;color:var(--charcoal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .bar-track{flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden}
+        .bar-fill{height:100%;border-radius:6px;transition:width .4s ease}
+        .bar-val{width:70px;font-size:11px;font-weight:600;color:var(--muted);text-align:right}
+        .trend-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:10px}
+        .trend-bar{flex:1;border-radius:4px 4px 0 0;background:var(--sapphire);opacity:.7;transition:height .3s;position:relative;min-width:20px}
+        .trend-bar:hover{opacity:1}
+        .trend-bar .tooltip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:4px 8px;border-radius:4px;font-size:10px;white-space:nowrap;z-index:10}
+        .trend-bar:hover .tooltip{display:block}
+        .trend-labels{display:flex;gap:6px;margin-top:6px}
+        .trend-labels span{flex:1;text-align:center;font-size:10px;color:var(--muted);min-width:20px}
+        .alert-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
+        .alert-badge.ok{background:var(--jade-light);color:var(--jade)}
+        .alert-badge.warning{background:var(--amber-light);color:#92400e}
+        .alert-badge.critical{background:var(--red-light);color:var(--red)}
+        .table-mini{width:100%;border-collapse:collapse;font-size:12px}
+        .table-mini th{text-align:left;padding:6px 8px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+        .table-mini td{padding:6px 8px;border-bottom:1px solid #f3f4f6}
+        /* Chat Panel */
+        .chat-panel{display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--border);overflow:hidden}
+        .chat-header{padding:16px 18px;border-bottom:1px solid var(--border);background:#f8fafc}
+        .chat-header__title{font-size:14px;font-weight:600;color:var(--charcoal)}
+        .chat-header__hint{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+        .chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+        .chat-msg{display:flex;flex-direction:column}
+        .chat-msg.user{align-items:flex-end}
+        .chat-msg.assistant{align-items:flex-start}
+        .chat-msg__bubble{max-width:92%;padding:10px 14px;border-radius:12px;font-size:12.5px;line-height:1.55;word-wrap:break-word}
+        .chat-msg.user .chat-msg__bubble{background:var(--sapphire);color:#fff;border-bottom-right-radius:4px}
+        .chat-msg.assistant .chat-msg__bubble{background:#f1f5f9;color:var(--charcoal);border-bottom-left-radius:4px}
+        .chat-input-wrap{border-top:1px solid var(--border);padding:10px 14px;background:#fafbfc}
+        .quick-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+        .qa-btn{padding:5px 10px;background:#f1f5f9;border:1px solid var(--border);border-radius:16px;font-size:10.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .12s;white-space:nowrap}
+        .qa-btn:hover{background:var(--sapphire-light);color:var(--sapphire);border-color:var(--sapphire)}
+        .chat-form{display:flex;gap:8px}
+        .chat-input{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:12.5px;font-family:var(--font-body);outline:none;transition:border .12s}
+        .chat-input:focus{border-color:var(--sapphire)}
+        .chat-send{width:34px;height:34px;background:var(--sapphire);border:none;border-radius:10px;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .12s}
+        .chat-send:hover{opacity:.85}
+        .chat-send:disabled{opacity:.4;cursor:not-allowed}
+        .typing-indicator{display:inline-flex;gap:3px;padding:8px 14px}
+        .typing-indicator span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:blink 1.2s infinite;opacity:.4}
+        .typing-indicator span:nth-child(2){animation-delay:.2s}
+        .typing-indicator span:nth-child(3){animation-delay:.4s}
+        @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+        @media(max-width:1100px){.shell{grid-template-columns:1fr}.sidebar,.chat-panel{display:none}.two-col{grid-template-columns:1fr}}
+        /* Print styles for PDF export */
+        @media print{
+            .shell{display:block !important;grid-template-columns:none !important}
+            .sidebar,.chat-panel,.refresh-btn,.quick-actions,.chat-input-wrap,.chat-form,.no-print{display:none !important}
+            .main{overflow:visible !important;padding:20px !important;height:auto !important}
+            .dashboard{display:flex !important}
+            .kpi-grid{grid-template-columns:repeat(3,1fr) !important}
+            .two-col{grid-template-columns:1fr 1fr !important}
+            .kpi-card,.card{border:1px solid #ddd !important;break-inside:avoid}
+            .kpi-card::before{display:none}
+            .dash-title{font-size:22px !important}
+            body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff !important}
+            .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .alert-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        }
+        .report-btn{width:100%;padding:9px;margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:8px;color:rgba(255,255,255,.6);font-size:11px;font-weight:500;cursor:pointer;transition:all .12s}
+        .report-btn:hover{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
+    </style>
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="sidebar__brand">
+            <div class="sidebar__wordmark">Property <em>Pulse</em></div>
+            <div class="sidebar__product">Real-Time Intelligence</div>
+        </div>
+        <div class="agent-switcher">
+            <a href="/loyalty-chat.html" class="agent-tab">&#x1F4AC; Concierge</a>
+            <a href="/insights-chat.html" class="agent-tab">&#x1F4CA; Insights</a>
+            <a href="/property-pulse.html" class="agent-tab active">&#x1F4C8; Pulse</a>
+        </div>
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">Property</div>
+            <select class="ctrl-select" id="propertySelect"></select>
+        </div>
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">Database</div>
+            <select class="ctrl-select" id="dbEnv">
+                <option value="LOCAL" selected>LOCAL</option>
+            </select>
+        </div>
+        <div class="sidebar__section">
+            <button class="refresh-btn" onclick="loadPulse()">Refresh Pulse</button>
+            <button class="report-btn" onclick="window.print()">&#x1F4C4; Download Report (PDF)</button>
+            <div id="lastUpdated" class="last-updated"></div>
+        </div>
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">Suggested Questions</div>
+            <div style="font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.4)">
+                <div style="margin-bottom:6px;color:rgba(255,255,255,.55)"><strong>Loyalty Revenue</strong></div>
+                <div style="padding-left:6px">• Which tier drives the most revenue?</div>
+                <div style="padding-left:6px">• Is loyalty revenue growing or declining?</div>
+                <div style="padding-left:6px;margin-bottom:8px">• Compare Platinum vs Gold performance</div>
+                <div style="margin-bottom:6px;color:rgba(255,255,255,.55)"><strong>Comp Nights</strong></div>
+                <div style="padding-left:6px">• Is our comp program profitable?</div>
+                <div style="padding-left:6px">• Which players have the worst comp ROI?</div>
+                <div style="padding-left:6px;margin-bottom:8px">• Are we over-allocating comp nights?</div>
+                <div style="margin-bottom:6px;color:rgba(255,255,255,.55)"><strong>Player Health</strong></div>
+                <div style="padding-left:6px">• Who is at risk of churning?</div>
+                <div style="padding-left:6px">• Why did player X change segment?</div>
+                <div style="padding-left:6px;margin-bottom:8px">• How can I improve the health score?</div>
+                <div style="margin-bottom:6px;color:rgba(255,255,255,.55)"><strong>Actions</strong></div>
+                <div style="padding-left:6px">• What should I do about at-risk players?</div>
+                <div style="padding-left:6px">• Which offers should I retire?</div>
+                <div style="padding-left:6px">• Give me a weekly loyalty summary</div>
+            </div>
+        </div>
+        <div class="sidebar__section sidebar__footer">
+            <p class="sidebar__about">Auto-loading dashboard with AI chat. Select a property and ask follow-up questions about what you see.</p>
+        </div>
+    </aside>
+    <main class="main" id="main">
+        <div class="loading" id="loading">Loading pulse data...</div>
+        <div class="dashboard" id="dashboard" style="display:none"></div>
+    </main>
+    <!-- AI Chat Panel -->
+    <aside class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <span class="chat-header__title">AI Analyst</span>
+            <span class="chat-header__hint">Ask about the data you see</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg assistant">
+                <div class="chat-msg__bubble">I can see your property's pulse data, loyalty metrics, comp ROI, and player migrations. Ask me anything about what you see — or try the quick questions below.</div>
+            </div>
+        </div>
+        <div class="chat-input-wrap">
+            <div class="quick-actions" id="quickActions">
+                <button class="qa-btn" onclick="askQuick('Which loyalty tier generates the most revenue and why?')">Top tier?</button>
+                <button class="qa-btn" onclick="askQuick('Are my at-risk loyalty players worth a win-back offer?')">At-risk worth it?</button>
+                <button class="qa-btn" onclick="askQuick('Which loyalty offer has the best conversion and what should I do about the underperformers?')">Best offer?</button>
+                <button class="qa-btn" onclick="askQuick('Based on the at-risk players data, their tiers, segments, and the offer performance data, recommend which specific offers I should send to each at-risk player to win them back. Consider their revenue history and what offers are converting well.')">Recommend offers</button>
+                <button class="qa-btn" onclick="askQuick('Is our comp program profitable? Break down the ROI per player.')">Comp ROI?</button>
+                <button class="qa-btn" onclick="askQuick('Why is the loyalty health score this level and how can I improve it?')">Health score?</button>
+                <button class="qa-btn" onclick="askQuick('Give me 3 specific actions to grow loyalty revenue this month')">Grow loyalty</button>
+                <button class="qa-btn" onclick="askQuick('Are there any segment migrations I should be concerned about?')">Segment changes?</button>
+                <button class="qa-btn" onclick="askQuick('Summarize the overall loyalty program performance in 3 sentences')">Quick summary</button>
+            </div>
+            <form class="chat-form" onsubmit="sendMessage(event)">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about this property's performance..." autocomplete="off"/>
+                <button type="submit" class="chat-send">&#x2192;</button>
+            </form>
+        </div>
+    </aside>
+</div>
+<script>
+const API_BASE = '/api/pulse';
+let currentData = null;
+
+async function init() {
+    const res = await fetch(`${API_BASE}/properties?dbEnv=${getDbEnv()}`);
+    const props = await res.json();
+    const sel = document.getElementById('propertySelect');
+    sel.innerHTML = props.map(p =>
+        `<option value="${p.propertyCode}">${p.propertyCode} — ${p.propertyName} (${p.numberOfRooms} rooms)</option>`
+    ).join('');
+    // Default to DEMO1 if available
+    const oricas = props.find(p => p.propertyCode === 'DEMO1');
+    if (oricas) sel.value = 'DEMO1';
+    sel.addEventListener('change', loadPulse);
+    document.getElementById('dbEnv').addEventListener('change', () => { init(); });
+    loadPulse();
+}
+
+function getDbEnv() { return document.getElementById('dbEnv').value; }
+function getProperty() { return document.getElementById('propertySelect').value; }
+
+async function loadPulse() {
+    const prop = getProperty();
+    if (!prop) return;
+    document.getElementById('loading').style.display = 'flex';
+    document.getElementById('dashboard').style.display = 'none';
+    try {
+        const [pulseRes, loyaltyRes, advancedRes] = await Promise.all([
+            fetch(`${API_BASE}/${prop}?dbEnv=${getDbEnv()}`),
+            fetch(`${API_BASE}/${prop}/loyalty?dbEnv=${getDbEnv()}`),
+            fetch(`${API_BASE}/${prop}/loyalty-advanced?dbEnv=${getDbEnv()}`)
+        ]);
+        if (!pulseRes.ok) throw new Error('Property not found');
+        currentData = await pulseRes.json();
+        const loyaltyData = loyaltyRes.ok ? await loyaltyRes.json() : null;
+        const advancedData = advancedRes.ok ? await advancedRes.json() : null;
+        currentData._loyalty = loyaltyData;
+        currentData._advanced = advancedData;
+        render(currentData);
+    } catch (e) {
+        document.getElementById('loading').textContent = 'Error: ' + e.message;
+    }
+}
+
+function render(d) {
+    document.getElementById('loading').style.display = 'none';
+    const dash = document.getElementById('dashboard');
+    dash.style.display = 'flex';
+    document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+
+    const deltaClass = v => v > 0 ? 'up' : v < 0 ? 'down' : 'neutral';
+    const deltaArrow = v => v > 0 ? '&#x25B2;' : v < 0 ? '&#x25BC;' : '&#x25CF;';
+    const fmt = v => v >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : v >= 1000 ? '$' + (v/1000).toFixed(1) + 'K' : '$' + v.toFixed(0);
+    const fmtN = v => v >= 1000 ? (v/1000).toFixed(1) + 'K' : v.toString();
+
+    // Build channel bars
+    const maxCh = Math.max(...d.channels.map(c => c.bookings), 1);
+    const channelBars = d.channels.slice(0, 6).map(c => `
+        <div class="bar-row">
+            <span class="bar-label">${c.channel}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(c.bookings/maxCh*100).toFixed(0)}%;background:${c.channel.includes('AI')?'#057a50':'#406cc2'}"></div></div>
+            <span class="bar-val">${c.bookings} (${c.sharePercent}%)</span>
+        </div>
+    `).join('');
+
+    // Addon bars
+    const maxAddon = Math.max(...d.topAddons.map(a => a.timesBooked), 1);
+    const addonBars = d.topAddons.slice(0, 5).map(a => `
+        <div class="bar-row">
+            <span class="bar-label">${a.addonName}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(a.timesBooked/maxAddon*100).toFixed(0)}%;background:#f59e0b"></div></div>
+            <span class="bar-val">${a.timesBooked}x &middot; ${fmt(a.totalRevenue)}</span>
+        </div>
+    `).join('');
+
+    // Monthly trend bars
+    const maxRev = Math.max(...d.monthlyTrends.map(m => m.revenue), 1);
+    const trendBars = d.monthlyTrends.map(m => {
+        const h = Math.max((m.revenue / maxRev * 100), 4);
+        return `<div class="trend-bar" style="height:${h}%"><span class="tooltip">${m.month}: ${fmt(m.revenue)} (${m.bookings} bookings)</span></div>`;
+    }).join('');
+    const trendLabels = d.monthlyTrends.map(m => `<span>${m.month.slice(5)}</span>`).join('');
+
+    // Comp status
+    const compStatusClass = d.compBurn.status === 'CRITICAL' ? 'critical' : d.compBurn.status === 'WARNING' ? 'warning' : 'ok';
+
+    // Cancel severity
+    const cancelClass = d.cancellations.severity === 'HIGH' ? 'critical' : d.cancellations.severity === 'MEDIUM' ? 'warning' : 'ok';
+
+    dash.innerHTML = `
+        <div class="dash-header">
+            <div class="dash-title">${d.propertyName} <span style="font-weight:400;font-size:16px;color:var(--muted)">(${d.propertyCode})</span></div>
+            <div class="dash-subtitle">Generated ${new Date(d.generatedAt).toLocaleString()}</div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card green">
+                <div class="kpi-label">Revenue This Month</div>
+                <div class="kpi-value">${fmt(d.revenue.thisMonth)}</div>
+                <div class="kpi-delta ${deltaClass(d.revenue.deltaPercent)}">${deltaArrow(d.revenue.deltaPercent)} ${Math.abs(d.revenue.deltaPercent).toFixed(1)}% vs last month</div>
+                <div class="kpi-sub">${d.revenue.bookingsThisMonth} bookings &middot; avg ${fmt(d.revenue.avgBookingValue)}</div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="kpi-label">Occupancy (Next 7 Days)</div>
+                <div class="kpi-value">${d.occupancy.occupancyPctNext7Days.toFixed(1)}%</div>
+                <div class="kpi-sub">${d.occupancy.soldNext7Days} / ${d.occupancy.totalRoomsNext7Days} room-nights sold</div>
+                <div class="kpi-sub" style="margin-top:4px">30-day: ${d.occupancy.occupancyPctNext30Days.toFixed(1)}%</div>
+            </div>
+            <div class="kpi-card ${d.velocity.velocityDelta >= 0 ? 'green' : 'amber'}">
+                <div class="kpi-label">Booking Velocity</div>
+                <div class="kpi-value">${d.velocity.avgPerDay7.toFixed(1)}<span style="font-size:14px;color:var(--muted)"> /day</span></div>
+                <div class="kpi-delta ${deltaClass(d.velocity.velocityDelta)}">${deltaArrow(d.velocity.velocityDelta)} ${Math.abs(d.velocity.velocityDelta).toFixed(0)}% vs 30-day avg</div>
+                <div class="kpi-sub">${d.velocity.bookingsLast7Days} last 7d &middot; ${d.velocity.bookingsLast30Days} last 30d</div>
+            </div>
+            <div class="kpi-card ${compStatusClass === 'ok' ? 'green' : compStatusClass === 'warning' ? 'amber' : 'red'}">
+                <div class="kpi-label">Comp Night Burn</div>
+                <div class="kpi-value">${d.compBurn.burnPercent.toFixed(0)}%</div>
+                <span class="alert-badge ${compStatusClass}">${d.compBurn.status}</span>
+                <div class="kpi-sub">${d.compBurn.usedThisMonth} used / ${d.compBurn.allocatedThisMonth} allocated &middot; ${d.compBurn.uniquePlayers} players</div>
+            </div>
+            <div class="kpi-card ${cancelClass === 'ok' ? 'green' : cancelClass === 'warning' ? 'amber' : 'red'}">
+                <div class="kpi-label">Cancellation Rate</div>
+                <div class="kpi-value">${d.cancellations.cancelRatePercent.toFixed(1)}%</div>
+                <span class="alert-badge ${cancelClass}">${d.cancellations.severity}</span>
+                <div class="kpi-sub">${d.cancellations.cancellationsThisMonth} / ${d.cancellations.totalBookingsThisMonth} this month &middot; prior: ${d.cancellations.priorMonthCancelRate.toFixed(1)}%</div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="two-col">
+            <div class="card">
+                <div class="section-title">Channel Mix (Last 3 Months)</div>
+                ${channelBars || '<div style="color:var(--muted);font-size:12px">No channel data available</div>'}
+            </div>
+            <div class="card">
+                <div class="section-title">Top Addons (Last 3 Months)</div>
+                ${addonBars || '<div style="color:var(--muted);font-size:12px">No addon data available</div>'}
+            </div>
+        </div>
+
+        <!-- Revenue Trend -->
+        <div class="card">
+            <div class="section-title">Revenue Trend (Last 6 Months)</div>
+            <div class="trend-chart">${trendBars}</div>
+            <div class="trend-labels">${trendLabels}</div>
+        </div>
+
+        <!-- Monthly Details Table -->
+        <div class="card">
+            <div class="section-title">Monthly Breakdown</div>
+            <table class="table-mini">
+                <thead><tr><th>Month</th><th>Bookings</th><th>Revenue</th><th>Cancellations</th><th>Cancel %</th></tr></thead>
+                <tbody>
+                    ${d.monthlyTrends.slice().reverse().map(m => `
+                        <tr>
+                            <td style="font-weight:500">${m.month}</td>
+                            <td>${fmtN(m.bookings)}</td>
+                            <td>${fmt(m.revenue)}</td>
+                            <td>${m.cancellations}</td>
+                            <td><span style="color:${m.cancelRate > 30 ? 'var(--red)' : m.cancelRate > 15 ? 'var(--amber)' : 'var(--jade)'};font-weight:600">${m.cancelRate.toFixed(1)}%</span></td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    // ── Render Loyalty Section ────────────────────────────────────────────
+    if (d._loyalty) renderLoyalty(d._loyalty, dash, fmt, fmtN, deltaClass, deltaArrow);
+    if (d._advanced) renderAdvanced(d._advanced, dash, fmt);
+}
+
+function renderLoyalty(L, dash, fmt, fmtN, deltaClass, deltaArrow) {
+    const ov = L.overview;
+    const loyaltyShareColor = ov.loyaltySharePercent >= 15 ? 'var(--jade)' : ov.loyaltySharePercent >= 8 ? 'var(--amber)' : 'var(--red)';
+
+    // Forecast risk color
+    const fRisk = L.forecast.riskAssessment || '';
+    const fColor = fRisk.includes('GROWING') ? 'var(--jade)' : fRisk.includes('STABLE') ? 'var(--sapphire)' : fRisk.includes('SOFTENING') ? 'var(--amber)' : 'var(--red)';
+
+    // Tier bars
+    const maxTierRev = Math.max(...L.tierBreakdown.map(t => t.revenue), 1);
+    const tierBars = L.tierBreakdown.map(t => `
+        <div class="bar-row">
+            <span class="bar-label">${t.tierCode}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(t.revenue/maxTierRev*100).toFixed(0)}%;background:linear-gradient(90deg,#5bd6aa,#057a50)"></div></div>
+            <span class="bar-val">${fmt(t.revenue)} (${t.bookings}bk)</span>
+        </div>
+    `).join('');
+
+    // Segment bars
+    const maxSegRev = Math.max(...L.segmentBreakdown.map(s => s.revenue), 1);
+    const segBars = L.segmentBreakdown.map(s => `
+        <div class="bar-row">
+            <span class="bar-label">${s.segment}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(s.revenue/maxSegRev*100).toFixed(0)}%;background:linear-gradient(90deg,#82b7ff,#406cc2)"></div></div>
+            <span class="bar-val">${fmt(s.revenue)} (${s.uniquePlayers}p)</span>
+        </div>
+    `).join('');
+
+    // Offer table
+    const offerRows = L.offerPerformance.map(o => `
+        <tr>
+            <td style="font-weight:600;font-family:monospace;font-size:11px">${o.offerCode}</td>
+            <td>${o.bookings}</td>
+            <td>${fmt(o.revenue)}</td>
+            <td>${fmt(o.avgValue)}</td>
+            <td>${o.uniquePlayers}</td>
+        </tr>
+    `).join('');
+
+    // Monthly loyalty trend (stacked appearance)
+    const maxMonthRev = Math.max(...L.monthlyTrends.map(m => m.loyaltyRevenue + m.nonLoyaltyRevenue), 1);
+    const loyTrendBars = L.monthlyTrends.map(m => {
+        const loyH = (m.loyaltyRevenue / maxMonthRev * 100).toFixed(0);
+        const nonH = (m.nonLoyaltyRevenue / maxMonthRev * 100).toFixed(0);
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+            <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end">
+                <div style="height:${nonH}%;background:#e2e8f0;border-radius:3px 3px 0 0;min-height:2px" title="Non-loyalty: ${fmt(m.nonLoyaltyRevenue)}"></div>
+                <div style="height:${loyH}%;background:var(--jade);border-radius:0 0 3px 3px;min-height:2px" title="Loyalty: ${fmt(m.loyaltyRevenue)} (${m.loyaltySharePercent}%)"></div>
+            </div>
+            <span style="font-size:9px;color:var(--muted)">${m.month.slice(5)}</span>
+        </div>`;
+    }).join('');
+
+    // At-risk players
+    const riskRows = L.atRiskPlayers.map(p => {
+        const rColor = p.riskLevel === 'CRITICAL' ? 'var(--red)' : p.riskLevel === 'HIGH' ? 'var(--amber)' : 'var(--muted)';
+        return `<tr>
+            <td style="font-family:monospace;font-size:11px">${p.guestAccountId}</td>
+            <td>${p.lastTierCode}</td>
+            <td>${p.totalBookings}</td>
+            <td>${fmt(p.totalRevenue)}</td>
+            <td><span style="color:${rColor};font-weight:600">${p.daysSinceLastVisit}d</span></td>
+            <td><span class="alert-badge ${p.riskLevel === 'CRITICAL' ? 'critical' : p.riskLevel === 'HIGH' ? 'warning' : 'ok'}">${p.riskLevel}</span></td>
+        </tr>`;
+    }).join('');
+
+    const loyaltyHtml = `
+        <!-- Loyalty Intelligence Section -->
+        <div style="margin-top:8px;padding-top:20px;border-top:2px solid var(--jade)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5bd6aa,#057a50);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <span style="color:#fff;font-size:16px">&#x2605;</span>
+                </div>
+                <div>
+                    <div style="font-size:18px;font-weight:700;color:var(--charcoal)">Loyalty Intelligence</div>
+                    <div style="font-size:11px;color:var(--muted)">Tier, segment, and offer performance — last 6 months</div>
+                </div>
+            </div>
+
+            <!-- Loyalty KPI Row -->
+            <div class="kpi-grid" style="margin-bottom:20px">
+                <div class="kpi-card green">
+                    <div class="kpi-label">Loyalty Revenue Share</div>
+                    <div class="kpi-value" style="color:${loyaltyShareColor}">${ov.loyaltySharePercent.toFixed(1)}%</div>
+                    <div class="kpi-sub">${fmt(ov.loyaltyRevenue)} loyalty / ${fmt(ov.loyaltyRevenue + ov.nonLoyaltyRevenue)} total</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-label">Loyalty Bookings</div>
+                    <div class="kpi-value">${ov.loyaltyBookings}</div>
+                    <div class="kpi-sub">Avg value: ${fmt(ov.loyaltyAvgValue)} vs ${fmt(ov.nonLoyaltyAvgValue)} non-loyalty</div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-label">Offer Bookings</div>
+                    <div class="kpi-value">${ov.loyaltyOfferBookings}</div>
+                    <div class="kpi-sub">${fmt(ov.loyaltyOfferRevenue)} from offer redemptions</div>
+                </div>
+                <div class="kpi-card ${fRisk.includes('GROWING') ? 'green' : fRisk.includes('DECLINING') ? 'red' : 'blue'}">
+                    <div class="kpi-label">Loyalty Forecast</div>
+                    <div class="kpi-value">${fmt(L.forecast.projectedLoyaltyRevenue)}</div>
+                    <div class="kpi-delta ${L.forecast.loyaltyGrowthRate >= 0 ? 'up' : 'down'}">${L.forecast.loyaltyGrowthRate >= 0 ? '&#x25B2;' : '&#x25BC;'} ${Math.abs(L.forecast.loyaltyGrowthRate).toFixed(1)}% trend</div>
+                    <div class="kpi-sub" style="font-size:10px;margin-top:4px;color:${fColor}">${fRisk}</div>
+                </div>
+            </div>
+
+            <!-- Tier + Segment side by side -->
+            <div class="two-col" style="margin-bottom:20px">
+                <div class="card">
+                    <div class="section-title">Revenue by Tier</div>
+                    ${tierBars || '<div style="color:var(--muted);font-size:12px">No tier data</div>'}
+                </div>
+                <div class="card">
+                    <div class="section-title">Revenue by Segment</div>
+                    ${segBars || '<div style="color:var(--muted);font-size:12px">No segment data</div>'}
+                </div>
+            </div>
+
+            <!-- Loyalty Trend Chart -->
+            <div class="card" style="margin-bottom:20px">
+                <div class="section-title">Loyalty vs Non-Loyalty Revenue Trend</div>
+                <div style="display:flex;gap:4px;align-items:flex-end;height:110px">${loyTrendBars}</div>
+                <div style="display:flex;gap:8px;margin-top:10px;font-size:11px;color:var(--muted)">
+                    <span><span style="display:inline-block;width:10px;height:10px;background:var(--jade);border-radius:2px;margin-right:4px"></span>Loyalty</span>
+                    <span><span style="display:inline-block;width:10px;height:10px;background:#e2e8f0;border-radius:2px;margin-right:4px"></span>Non-Loyalty</span>
+                </div>
+            </div>
+
+            <!-- Offer Performance Table -->
+            ${L.offerPerformance.length > 0 ? `
+            <div class="card" style="margin-bottom:20px">
+                <div class="section-title">Offer Performance</div>
+                <table class="table-mini">
+                    <thead><tr><th>Offer Code</th><th>Bookings</th><th>Revenue</th><th>Avg Value</th><th>Players</th></tr></thead>
+                    <tbody>${offerRows}</tbody>
+                </table>
+            </div>` : ''}
+
+            <!-- At-Risk Loyalty Players -->
+            ${L.atRiskPlayers.length > 0 ? `
+            <div class="card">
+                <div class="section-title" style="color:var(--red)">&#x26A0; At-Risk Loyalty Players</div>
+                <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Players with 2+ bookings who haven't visited in 60+ days — sorted by revenue at risk</p>
+                <table class="table-mini">
+                    <thead><tr><th>Account</th><th>Tier</th><th>Bookings</th><th>Revenue</th><th>Days Away</th><th>Risk</th></tr></thead>
+                    <tbody>${riskRows}</tbody>
+                </table>
+            </div>` : ''}
+
+            <!-- Player Lifecycle & Health Score -->
+            <div class="two-col" style="margin-top:20px">
+                ${renderLifecycle(L.lifecycle)}
+                ${renderHealthScore(L.healthScore)}
+            </div>
+        </div>
+    `;
+
+    dash.innerHTML += loyaltyHtml;
+}
+
+function renderLifecycle(lc) {
+    if (!lc) return '<div class="card"><div class="section-title">Player Lifecycle</div><p style="font-size:12px;color:var(--muted)">No data</p></div>';
+    const stages = [
+        { label: 'New', count: lc.newPlayers, color: '#82b7ff', desc: '1st stay in 90d' },
+        { label: 'Active', count: lc.activePlayers, color: '#5bd6aa', desc: '2+ stays, recent' },
+        { label: 'Loyal', count: lc.loyalPlayers, color: '#057a50', desc: '4+ stays, active' },
+        { label: 'At Risk', count: lc.atRiskPlayers, color: '#f59e0b', desc: '60-120d absent' },
+        { label: 'Churned', count: lc.churnedPlayers, color: '#ef4444', desc: '120d+ absent' }
+    ];
+    const maxCount = Math.max(...stages.map(s => s.count), 1);
+    const bars = stages.map(s => `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="width:60px;font-size:11px;font-weight:600;color:${s.color}">${s.label}</span>
+            <div style="flex:1;height:24px;background:#f1f5f9;border-radius:6px;overflow:hidden;position:relative">
+                <div style="height:100%;width:${(s.count/maxCount*100).toFixed(0)}%;background:${s.color};border-radius:6px;transition:width .4s"></div>
+            </div>
+            <span style="width:30px;font-size:12px;font-weight:700;text-align:right">${s.count}</span>
+        </div>
+    `).join('');
+    const delta = lc.newVsPriorMonth;
+    const deltaHtml = delta !== 0
+        ? `<div style="margin-top:10px;font-size:11px;color:${delta > 0 ? 'var(--jade)' : 'var(--red)'}">${delta > 0 ? '&#x25B2;' : '&#x25BC;'} ${Math.abs(delta)} new players vs prior month</div>`
+        : '';
+    return `
+        <div class="card">
+            <div class="section-title">Player Lifecycle</div>
+            <p style="font-size:11px;color:var(--muted);margin-bottom:12px">${lc.totalLoyaltyPlayers} loyalty players tracked (12-month window)</p>
+            ${bars}
+            ${deltaHtml}
+        </div>`;
+}
+
+function renderHealthScore(hs) {
+    if (!hs) return '<div class="card"><div class="section-title">Loyalty Health</div><p style="font-size:12px;color:var(--muted)">No data</p></div>';
+    // Gauge arc
+    const pct = hs.score;
+    const rotation = (pct / 100) * 180;
+    const metrics = hs.metrics.map(m => {
+        const statusColor = m.status === 'GOOD' ? 'var(--jade)' : m.status === 'FAIR' ? 'var(--amber)' : 'var(--red)';
+        const barW = Math.min(100, (m.points / m.maxPoints) * 100);
+        return `
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+                <span style="width:100px;font-size:10px;color:var(--muted)">${m.name}</span>
+                <div style="flex:1;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden">
+                    <div style="height:100%;width:${barW}%;background:${statusColor};border-radius:3px"></div>
+                </div>
+                <span style="width:35px;font-size:10px;font-weight:600;text-align:right;color:${statusColor}">${m.points}/${m.maxPoints}</span>
+            </div>`;
+    }).join('');
+
+    return `
+        <div class="card">
+            <div class="section-title">Loyalty Health Score</div>
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px">
+                <!-- Score circle -->
+                <div style="position:relative;width:90px;height:90px;flex-shrink:0">
+                    <svg width="90" height="90" viewBox="0 0 90 90">
+                        <circle cx="45" cy="45" r="38" fill="none" stroke="#f1f5f9" stroke-width="8"/>
+                        <circle cx="45" cy="45" r="38" fill="none" stroke="${hs.color}" stroke-width="8"
+                            stroke-dasharray="${2 * Math.PI * 38}" stroke-dashoffset="${2 * Math.PI * 38 * (1 - pct/100)}"
+                            transform="rotate(-90 45 45)" stroke-linecap="round"/>
+                    </svg>
+                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+                        <div style="font-size:22px;font-weight:700;color:${hs.color}">${pct}</div>
+                        <div style="font-size:10px;color:var(--muted)">/ 100</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:32px;font-weight:700;color:${hs.color}">${hs.grade}</div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:2px">${pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good' : pct >= 40 ? 'Needs Work' : 'Critical'}</div>
+                </div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+                ${metrics}
+            </div>
+        </div>`;
+}
+
+function renderAdvanced(A, dash, fmt) {
+    const cr = A.compRoi;
+    const roiColor = cr.roiRatio >= 3 ? 'var(--jade)' : cr.roiRatio >= 1.5 ? 'var(--sapphire)' : cr.roiRatio >= 1 ? 'var(--amber)' : 'var(--red)';
+
+    // Comp player ROI table
+    const playerRows = cr.topPlayers.map(p => {
+        const roiC = p.roiMultiple >= 3 ? 'var(--jade)' : p.roiMultiple >= 1.5 ? 'var(--sapphire)' : p.roiMultiple >= 1 ? 'var(--amber)' : 'var(--red)';
+        return `<tr>
+            <td style="font-family:monospace;font-size:11px">${p.accountId}</td>
+            <td>${p.tierCode}</td>
+            <td>${p.compNights}</td>
+            <td>${fmt(p.compCostEstimate)}</td>
+            <td>${fmt(p.totalRevenue)}</td>
+            <td>${fmt(p.addonRevenue)}</td>
+            <td style="font-weight:700;color:${roiC}">${p.roiMultiple.toFixed(1)}x</td>
+        </tr>`;
+    }).join('');
+
+    // Tier migrations
+    const tierRows = A.tierMigrations.map(m => {
+        const dirColor = m.direction === 'UPGRADE' ? 'var(--jade)' : 'var(--red)';
+        const arrow = m.direction === 'UPGRADE' ? '&#x25B2;' : '&#x25BC;';
+        return `<tr>
+            <td style="font-family:monospace;font-size:11px">${m.accountId}</td>
+            <td>${m.fromTier}</td>
+            <td style="font-size:14px;color:${dirColor}">${arrow}</td>
+            <td style="font-weight:600">${m.toTier}</td>
+            <td>${m.toDate}</td>
+            <td><span class="alert-badge ${m.direction === 'UPGRADE' ? 'ok' : 'critical'}">${m.direction}</span></td>
+        </tr>`;
+    }).join('');
+
+    // Segment migrations
+    const segRows = A.segmentMigrations.map(m => {
+        const dirColor = m.direction === 'UPGRADED' ? 'var(--jade)' : m.direction === 'DOWNGRADED' ? 'var(--red)' : 'var(--muted)';
+        return `<tr>
+            <td style="font-family:monospace;font-size:11px">${m.accountId}</td>
+            <td>Seg ${m.fromSegment}</td>
+            <td style="color:${dirColor};font-weight:600">&#x2192; Seg ${m.toSegment}</td>
+            <td>${m.firstDateInNew}</td>
+            <td>${m.nightsInNewSegment} nights</td>
+            <td><span class="alert-badge ${m.direction === 'UPGRADED' ? 'ok' : m.direction === 'DOWNGRADED' ? 'critical' : 'warning'}">${m.direction}</span></td>
+        </tr>`;
+    }).join('');
+
+    const html = `
+        <div style="margin-top:24px;padding-top:20px;border-top:2px solid var(--sapphire)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+                <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#82b7ff,#406cc2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <span style="color:#fff;font-size:14px">&#x1F4B0;</span>
+                </div>
+                <div>
+                    <div style="font-size:18px;font-weight:700;color:var(--charcoal)">Comp Night ROI & Player Migrations</div>
+                    <div style="font-size:11px;color:var(--muted)">Return on comp investment and tier/segment movement patterns</div>
+                </div>
+            </div>
+
+            <!-- ROI Summary KPIs -->
+            <div class="kpi-grid" style="margin-bottom:20px">
+                <div class="kpi-card ${cr.roiRatio >= 1.5 ? 'green' : cr.roiRatio >= 1 ? 'amber' : 'red'}">
+                    <div class="kpi-label">Comp ROI</div>
+                    <div class="kpi-value" style="color:${roiColor}">${cr.roiRatio.toFixed(1)}x</div>
+                    <div class="kpi-sub">For every $1 comp cost → $${(cr.roiRatio + 1).toFixed(1)} total return</div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="kpi-label">Comp Cost (est.)</div>
+                    <div class="kpi-value">${fmt(cr.estimatedCompCost)}</div>
+                    <div class="kpi-sub">${cr.totalCompNights} nights × ${fmt(cr.avgCompNightValue)} avg rate</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-label">Comp Player Revenue</div>
+                    <div class="kpi-value">${fmt(cr.compPlayerTotalRevenue)}</div>
+                    <div class="kpi-sub">${cr.compPlayerCount} players total (room + tax revenue)</div>
+                </div>
+                <div class="kpi-card ${cr.addonUpliftMultiple >= 2 ? 'green' : 'amber'}">
+                    <div class="kpi-label">Addon Uplift</div>
+                    <div class="kpi-value">${cr.addonUpliftMultiple > 10 ? '∞' : cr.addonUpliftMultiple.toFixed(1) + 'x'}</div>
+                    <div class="kpi-sub">Comp: ${fmt(cr.compPlayerAddonPerPlayer)}/player vs Non-comp: ${fmt(cr.nonCompPlayerAddonPerPlayer)}/player</div>
+                </div>
+            </div>
+
+            <!-- Per-Player ROI Table -->
+            ${cr.topPlayers.length > 0 ? `
+            <div class="card" style="margin-bottom:20px">
+                <div class="section-title">Comp Player ROI Breakdown</div>
+                <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Top comp night recipients — estimated cost vs total revenue generated (12-month window)</p>
+                <table class="table-mini">
+                    <thead><tr><th>Account</th><th>Tier</th><th>Comp Nights</th><th>Est. Cost</th><th>Revenue</th><th>Addons</th><th>ROI</th></tr></thead>
+                    <tbody>${playerRows}</tbody>
+                </table>
+            </div>` : ''}
+
+            <!-- Tier Migration -->
+            <div class="two-col" style="margin-bottom:20px">
+                <div class="card">
+                    <div class="section-title">Tier Migrations</div>
+                    ${A.tierMigrations.length > 0 ? `
+                    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Players who changed loyalty tier (12-month window)</p>
+                    <table class="table-mini">
+                        <thead><tr><th>Account</th><th>From</th><th></th><th>To</th><th>Date</th><th>Direction</th></tr></thead>
+                        <tbody>${tierRows}</tbody>
+                    </table>` : '<p style="font-size:12px;color:var(--muted)">No tier migrations detected in this period</p>'}
+                </div>
+                <div class="card">
+                    <div class="section-title">Segment Migrations</div>
+                    ${A.segmentMigrations.length > 0 ? `
+                    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Players who moved between control segments (comp restriction groups)</p>
+                    <table class="table-mini">
+                        <thead><tr><th>Account</th><th>From</th><th>To</th><th>Since</th><th>Nights</th><th>Direction</th></tr></thead>
+                        <tbody>${segRows}</tbody>
+                    </table>` : '<p style="font-size:12px;color:var(--muted)">No segment migrations detected</p>'}
+                </div>
+            </div>
+        </div>
+    `;
+    dash.innerHTML += html;
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+// ── AI Chat Functions ────────────────────────────────────────────────────────
+
+let chatSession = 'pulse-' + Date.now();
+
+function buildPulseContext() {
+    if (!currentData) return '';
+    const d = currentData;
+    let ctx = `[CONTEXT: Property ${d.propertyCode} (${d.propertyName}) pulse data as of ${d.generatedAt}. ` +
+        `Revenue this month: $${d.revenue.thisMonth.toFixed(0)} (${d.revenue.deltaPercent > 0 ? '+' : ''}${d.revenue.deltaPercent.toFixed(1)}% vs last month, ${d.revenue.bookingsThisMonth} bookings). ` +
+        `Occupancy next 7 days: ${d.occupancy.occupancyPctNext7Days}% (${d.occupancy.soldNext7Days}/${d.occupancy.totalRoomsNext7Days}). ` +
+        `Booking velocity: ${d.velocity.avgPerDay7}/day (${d.velocity.velocityDelta > 0 ? '+' : ''}${d.velocity.velocityDelta}% vs 30d avg). ` +
+        `Comp burn: ${d.compBurn.burnPercent}% (${d.compBurn.usedThisMonth}/${d.compBurn.allocatedThisMonth}, status: ${d.compBurn.status}). ` +
+        `Cancellation rate: ${d.cancellations.cancelRatePercent}% this month (prior: ${d.cancellations.priorMonthCancelRate}%, severity: ${d.cancellations.severity}). ` +
+        `Top channels: ${d.channels.slice(0, 3).map(c => c.channel + ' ' + c.sharePercent + '%').join(', ')}. ` +
+        `Top addons: ${d.topAddons.slice(0, 3).map(a => a.addonName + ' (' + a.timesBooked + 'x)').join(', ')}. ` +
+        `Monthly trend: ${d.monthlyTrends.map(m => m.month + ': $' + (m.revenue/1000).toFixed(0) + 'K/' + m.bookings + 'bk/' + m.cancelRate.toFixed(0) + '%cancel').join(', ')}.`;
+
+    // Add loyalty context if available
+    if (d._loyalty) {
+        const L = d._loyalty;
+        const ov = L.overview;
+        ctx += ` LOYALTY DATA: Revenue share: ${ov.loyaltySharePercent.toFixed(1)}% ($${ov.loyaltyRevenue.toFixed(0)} loyalty / $${(ov.loyaltyRevenue + ov.nonLoyaltyRevenue).toFixed(0)} total). ` +
+            `Loyalty bookings: ${ov.loyaltyBookings} (avg $${ov.loyaltyAvgValue.toFixed(0)}) vs non-loyalty: ${ov.nonLoyaltyBookings} (avg $${ov.nonLoyaltyAvgValue.toFixed(0)}). ` +
+            `Offer bookings: ${ov.loyaltyOfferBookings} ($${ov.loyaltyOfferRevenue.toFixed(0)}). ` +
+            `Tiers: ${L.tierBreakdown.map(t => t.tierCode + ': ' + t.bookings + 'bk/$' + t.revenue.toFixed(0) + '/' + t.uniquePlayers + 'p').join(', ')}. ` +
+            `Segments: ${L.segmentBreakdown.map(s => s.segment + ': ' + s.bookings + 'bk/$' + s.revenue.toFixed(0)).join(', ')}. ` +
+            `Top offers: ${L.offerPerformance.map(o => o.offerCode + ': ' + o.bookings + 'bk/$' + o.revenue.toFixed(0)).join(', ')}. ` +
+            `Forecast: $${L.forecast.projectedLoyaltyRevenue.toFixed(0)} projected (${L.forecast.loyaltyGrowthRate.toFixed(1)}% growth). ${L.forecast.riskAssessment}. ` +
+            `At-risk players: ${L.atRiskPlayers.length} (${L.atRiskPlayers.slice(0, 3).map(p => p.guestAccountId + '/' + p.lastTierCode + '/' + p.daysSinceLastVisit + 'd/' + p.riskLevel).join(', ')}).`;
+        // Lifecycle and health score
+        if (L.lifecycle) {
+            ctx += ` LIFECYCLE: ${L.lifecycle.totalLoyaltyPlayers} total players — New:${L.lifecycle.newPlayers} Active:${L.lifecycle.activePlayers} Loyal:${L.lifecycle.loyalPlayers} AtRisk:${L.lifecycle.atRiskPlayers} Churned:${L.lifecycle.churnedPlayers}.`;
+        }
+        if (L.healthScore) {
+            ctx += ` HEALTH SCORE: ${L.healthScore.score}/100 (Grade ${L.healthScore.grade}). Metrics: ${L.healthScore.metrics.map(m => m.name + ':' + m.points + '/' + m.maxPoints + ' ' + m.status).join(', ')}.`;
+        }
+    }
+    // Advanced data context
+    if (d._advanced) {
+        const A = d._advanced;
+        const cr = A.compRoi;
+        ctx += ` COMP ROI: ${cr.roiRatio.toFixed(1)}x return. Cost: $${cr.estimatedCompCost.toFixed(0)} (${cr.totalCompNights} nights). Comp player revenue: $${cr.compPlayerTotalRevenue.toFixed(0)}. Addon uplift: ${cr.addonUpliftMultiple.toFixed(1)}x (comp $${cr.compPlayerAddonPerPlayer.toFixed(0)}/player vs non-comp $${cr.nonCompPlayerAddonPerPlayer.toFixed(0)}/player).`;
+        if (A.tierMigrations.length > 0) {
+            ctx += ` TIER MIGRATIONS: ${A.tierMigrations.map(m => m.accountId + ' ' + m.fromTier + '→' + m.toTier + ' (' + m.direction + ')').join(', ')}.`;
+        }
+        if (A.segmentMigrations.length > 0) {
+            ctx += ` SEGMENT MIGRATIONS: ${A.segmentMigrations.map(m => m.accountId + ' seg' + m.fromSegment + '→seg' + m.toSegment + ' (' + m.direction + '/' + m.nightsInNewSegment + 'nights)').join(', ')}.`;
+        }
+    }
+    ctx += ']';
+    return ctx;
+}
+
+function askQuick(question) {
+    document.getElementById('chatInput').value = question;
+    sendMessage(new Event('submit'));
+}
+
+function sendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    // Add user message
+    appendMsg('user', msg);
+
+    // Show typing indicator
+    const typingId = appendTyping();
+
+    // Build the message with pulse context prepended
+    const contextMsg = buildPulseContext() + ' ' + msg;
+
+    // Stream from insights API (it has SQL access for deeper drill-downs)
+    const params = new URLSearchParams({
+        session: chatSession,
+        dbEnv: getDbEnv(),
+        message: contextMsg
+    });
+
+    const eventSource = new EventSource(`/api/insights?${params}`);
+    let response = '';
+    const bubbleId = 'resp-' + Date.now();
+
+    eventSource.onmessage = function(event) {
+        // Remove typing indicator on first token
+        removeTyping(typingId);
+
+        const data = JSON.parse(event.data);
+        const token = data.t || '';
+        response += token;
+
+        let bubble = document.getElementById(bubbleId);
+        if (!bubble) {
+            bubble = appendMsg('assistant', '', bubbleId);
+        }
+        bubble.innerHTML = response;
+        scrollChat();
+    };
+
+    eventSource.onerror = function() {
+        eventSource.close();
+        removeTyping(typingId);
+        if (!response) {
+            appendMsg('assistant', 'Sorry, I encountered an error. Please try again.');
+        }
+        scrollChat();
+    };
+}
+
+function appendMsg(role, text, id) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + role;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-msg__bubble';
+    if (id) bubble.id = id;
+    bubble.innerHTML = text;
+    div.appendChild(bubble);
+    container.appendChild(div);
+    scrollChat();
+    return bubble;
+}
+
+function appendTyping() {
+    const container = document.getElementById('chatMessages');
+    const id = 'typing-' + Date.now();
+    const div = document.createElement('div');
+    div.className = 'chat-msg assistant';
+    div.id = id;
+    div.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+    container.appendChild(div);
+    scrollChat();
+    return id;
+}
+
+function removeTyping(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+}
+
+function scrollChat() {
+    const container = document.getElementById('chatMessages');
+    container.scrollTop = container.scrollHeight;
+}
+</script>
+</body>
+</html>

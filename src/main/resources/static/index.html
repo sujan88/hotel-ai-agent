@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>CRS Loyalty Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --font-display: 'Newsreader', Georgia, serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --jade-highlight: #cef3e5; --jade-midtone: #5bd6aa; --jade-shadow: #057a50;
+            --sapphire-highlight: #d9e9ff; --sapphire-midtone: #82b7ff; --sapphire-shadow: #406cc2;
+            --charcoal: #1e1e1e; --porcelain: #ffffff;
+            --stone-highlight: #f4f4f4; --stone-midtone: #dadada; --stone-shadow: #aaa;
+            --border: #e6e6e6;
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+            --shadow-card: 0 4px 24px rgba(30,30,30,.06), 0 1px 3px rgba(30,30,30,.04);
+            --shadow-hover: 0 12px 40px rgba(30,30,30,.1), 0 2px 6px rgba(30,30,30,.05);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; font-family: var(--font-body); color: var(--charcoal); background: var(--stone-highlight); -webkit-font-smoothing: antialiased; }
+
+        .page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 60px 24px 40px; }
+
+        /* Header */
+        .header { text-align: center; margin-bottom: 48px; }
+        .header__brand { font-family: var(--font-display); font-weight: 200; font-size: 42px; letter-spacing: -0.03em; color: var(--charcoal); }
+        .header__brand em { font-style: normal; color: var(--jade-shadow); }
+        .header__sub { margin-top: 8px; font-size: 15px; color: #666; font-weight: 400; letter-spacing: -0.01em; }
+        .header__badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 6px 14px; border-radius: 999px; background: var(--jade-highlight); border: 1px solid var(--jade-midtone); font-size: 11px; font-weight: 600; color: var(--jade-shadow); letter-spacing: 0.06em; text-transform: uppercase; }
+        .header__badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--jade-shadow); box-shadow: 0 0 6px var(--jade-shadow); }
+
+        /* Cards grid */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; max-width: 820px; width: 100%; }
+
+        .card { background: var(--porcelain); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 32px 28px 28px; box-shadow: var(--shadow-card); transition: transform 200ms, box-shadow 200ms; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+        .card__icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 18px; }
+        .card__icon--concierge { background: linear-gradient(135deg, var(--jade-highlight), #a8f0d0); }
+        .card__icon--insights { background: linear-gradient(135deg, var(--sapphire-highlight), #b3d4ff); }
+
+        .card__title { font-family: var(--font-display); font-weight: 300; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .card__title em { font-style: italic; }
+        .card__title--concierge em { color: var(--jade-shadow); }
+        .card__title--insights em { color: var(--sapphire-shadow); }
+
+        .card__desc { font-size: 13.5px; line-height: 1.6; color: #555; flex: 1; margin-bottom: 20px; }
+
+        .card__features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+        .card__tag { padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+        .card__tag--jade { background: var(--jade-highlight); color: var(--jade-shadow); border: 1px solid var(--jade-midtone); }
+        .card__tag--sapphire { background: var(--sapphire-highlight); color: var(--sapphire-shadow); border: 1px solid var(--sapphire-midtone); }
+
+        .card__btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 150ms, box-shadow 150ms; align-self: flex-start; }
+        .card__btn--concierge { background: var(--jade-shadow); color: #fff; }
+        .card__btn--concierge:hover { background: #04643f; box-shadow: 0 8px 24px rgba(5,122,80,.25); }
+        .card__btn--insights { background: var(--sapphire-shadow); color: #fff; }
+        .card__btn--insights:hover { background: #2f5aa8; box-shadow: 0 8px 24px rgba(64,108,194,.25); }
+        .card__btn-arrow { font-size: 16px; transition: transform 150ms; }
+        .card:hover .card__btn-arrow { transform: translateX(3px); }
+
+        /* Status bar */
+        .status { margin-top: 48px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+        .status__item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #888; }
+        .status__dot { width: 7px; height: 7px; border-radius: 50%; }
+        .status__dot--ok { background: var(--jade-shadow); box-shadow: 0 0 5px rgba(5,122,80,.4); }
+        .status__dot--warn { background: #f59e0b; box-shadow: 0 0 5px rgba(245,158,11,.4); }
+        .status__label { font-weight: 500; color: #555; }
+
+        /* Footer */
+        .footer { margin-top: 40px; text-align: center; font-size: 11px; color: #aaa; line-height: 1.7; }
+        .footer a { color: var(--jade-shadow); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__brand">CRS Loyalty <em>Intelligence</em></div>
+        <div class="header__sub">AI-powered loyalty analytics and concierge for a hotel CRS platform</div>
+        <div class="header__badge" id="statusBadge">System Online</div>
+    </header>
+
+    <!-- Agent Cards -->
+    <div class="cards">
+
+        <!-- Loyalty Concierge -->
+        <a href="/loyalty-chat.html" class="card">
+            <div class="card__icon card__icon--concierge">&#x1F4AC;</div>
+            <div class="card__title card__title--concierge">Loyalty <em>Concierge</em></div>
+            <div class="card__desc">
+                AI-powered loyalty agent backed by the CRS API and PlayerData database.
+                Look up players, check offers, book rooms, assess comp eligibility,
+                and get AI-driven intelligence — churn risk, offer recommendations,
+                and next-best-action suggestions.
+            </div>
+            <div class="card__features">
+                <span class="card__tag card__tag--jade">Tool Calling</span>
+                <span class="card__tag card__tag--jade">RAG</span>
+                <span class="card__tag card__tag--jade">Memory</span>
+                <span class="card__tag card__tag--jade">Streaming</span>
+                <span class="card__tag card__tag--jade">MCP Server</span>
+                <span class="card__tag card__tag--jade">Predictive AI</span>
+            </div>
+            <span class="card__btn card__btn--concierge">
+                Open Concierge <span class="card__btn-arrow">&#8594;</span>
+            </span>
+        </a>
+
+        <!-- PlayerData Insights -->
+        <a href="/insights-chat.html" class="card">
+            <div class="card__icon card__icon--insights">&#x1F4CA;</div>
+            <div class="card__title card__title--insights">PlayerData <em>Insights</em></div>
+            <div class="card__desc">
+                Natural language reporting over the hotel database. Ask questions in
+                plain English — the AI writes SQL, executes safely, analyzes results,
+                detects anomalies, and delivers actionable business intelligence with
+                executive summaries.
+            </div>
+            <div class="card__features">
+                <span class="card__tag card__tag--sapphire">Text-to-SQL</span>
+                <span class="card__tag card__tag--sapphire">Auto-Analysis</span>
+                <span class="card__tag card__tag--sapphire">Anomaly Detection</span>
+                <span class="card__tag card__tag--sapphire">Multi-Query</span>
+                <span class="card__tag card__tag--sapphire">Executive Brief</span>
+            </div>
+            <span class="card__btn card__btn--insights">
+                Open Insights <span class="card__btn-arrow">&#8594;</span>
+            </span>
+        </a>
+        <!-- Engineering Docs (internal) -->
+        <a href="/engineering-chat.html" class="card">
+            <div class="card__icon card__icon--insights">&#x1F6E0;</div>
+            <div class="card__title card__title--insights">Engineering <em>Docs</em></div>
+            <div class="card__desc">
+                Internal. Ask how the systems are built: the availability chain, the rate
+                calendar API, the MySQL implementation and the PlayerData database schema.
+                Answers come only from the engineering documents, with sources.
+            </div>
+            <div class="card__features">
+                <span class="card__tag card__tag--sapphire">RAG</span>
+                <span class="card__tag card__tag--sapphire">Hybrid Search</span>
+                <span class="card__tag card__tag--sapphire">Sources</span>
+                <span class="card__tag card__tag--sapphire">Flowcharts</span>
+            </div>
+            <span class="card__btn card__btn--insights">
+                Open Engineering Docs <span class="card__btn-arrow">&#8594;</span>
+            </span>
+        </a>
+
+    </div>
+
+    <!-- Status indicators -->
+    <div class="status" id="statusBar">
+        <div class="status__item">
+            <div class="status__dot status__dot--ok" id="dotHealth"></div>
+            <span class="status__label">App</span> healthy
+        </div>
+        <div class="status__item">
+            <div class="status__dot status__dot--ok" id="dotDb"></div>
+            <span class="status__label">Database</span> connected
+        </div>
+        <div class="status__item">
+            <div class="status__dot status__dot--ok" id="dotAi"></div>
+            <span class="status__label">AI Gateway</span> reachable
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        CRS Loyalty Intelligence v1.0 &middot; Spring Boot 3.5 + Spring AI 1.0.8 &middot; Java 17<br/>
+        <a href="/actuator/health">Health</a> &middot;
+        <a href="/actuator/prometheus">Metrics</a> &middot;
+        <a href="/h2-console">H2 Console</a>
+    </div>
+
+</div>
+
+<script>
+// Light health check — hit /actuator/health and update status dots
+(async function checkHealth() {
+    try {
+        const res = await fetch('/actuator/health', { signal: AbortSignal.timeout(3000) });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (data.status !== 'UP') {
+            document.getElementById('dotHealth').classList.replace('status__dot--ok', 'status__dot--warn');
+        }
+    } catch {
+        document.getElementById('dotHealth').classList.replace('status__dot--ok', 'status__dot--warn');
+        document.getElementById('statusBadge').textContent = 'Partially Online';
+        document.getElementById('statusBadge').style.background = '#fef3c7';
+        document.getElementById('statusBadge').style.borderColor = '#fde047';
+        document.getElementById('statusBadge').style.color = '#92400e';
+    }
+})();
+</script>
+</body>
+</html>

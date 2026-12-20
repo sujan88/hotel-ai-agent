@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>PlayerData Insights | CRS Loyalty Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300&family=Inter:wght@300;400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --font-display: 'Newsreader', 'Times New Roman', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-icon: 'Material Symbols Outlined';
+            --jade-highlight: #cef3e5; --jade-midtone: #5bd6aa; --jade-shadow: #057a50;
+            --charcoal: #1e1e1e; --porcelain: #ffffff;
+            --stone-highlight: #f4f4f4; --stone-midtone: #dadada; --stone-shadow: #aaaaaa;
+            --sapphire-highlight: #d9e9ff; --sapphire-midtone: #82b7ff; --sapphire-shadow: #406cc2;
+            --lavender-highlight: #efefff; --lavender-midtone: #c9cbff; --lavender-shadow: #454f8f;
+            --orchid-highlight: #fae4f7; --orchid-midtone: #eda6e4; --orchid-shadow: #b86bad;
+            --rose-highlight: #ffebe8; --rose-midtone: #ffbdb3; --rose-shadow: #eb8f94;
+            --bg: var(--porcelain); --fg: var(--charcoal); --fg-muted: #555;
+            --border: #e6e6e6; --border-strong: var(--stone-midtone); --divider: #ececec;
+            --accent: var(--sapphire-shadow); --accent-hover: #2f5aa8;
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px;
+            --shadow-1: 0 1px 2px rgba(30,30,30,.04);
+            --shadow-pop: 0 24px 60px rgba(64,108,194,.18), 0 2px 8px rgba(30,30,30,.06);
+            --dur-fast: 120ms;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; font-family: var(--font-body); font-size: 14px; color: var(--fg); background: var(--stone-highlight); -webkit-font-smoothing: antialiased; }
+
+        .shell { display: grid; grid-template-columns: 260px 1fr; height: 100vh; overflow: hidden; }
+
+        /* Sidebar */
+        .sidebar { background: #1a2332; display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid rgba(255,255,255,.05); }
+        .sidebar__brand { padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,.07); }
+        .sidebar__wordmark { font-family: var(--font-display); font-weight: 200; font-size: 22px; color: #fff; }
+        .sidebar__wordmark em { color: var(--sapphire-midtone); font-style: normal; }
+        .sidebar__product { margin-top: 5px; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+        .sidebar__section { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.06); }
+        .sidebar__eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 12px; }
+        .ctrl-field { margin-bottom: 12px; }
+        .ctrl-label { display: block; font-size: 11px; font-weight: 500; color: rgba(255,255,255,.45); margin-bottom: 5px; }
+        .ctrl-select { width: 100%; padding: 8px 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r-sm); color: #fff; font-family: var(--font-body); font-size: 12px; outline: none; appearance: none; cursor: pointer; }
+        .ctrl-select:focus { border-color: var(--sapphire-midtone); }
+        .ctrl-select option { background: #2a2a2a; color: #fff; }
+        .env-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--r-pill); background: rgba(64,108,194,.18); border: 1px solid rgba(130,183,255,.22); margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--sapphire-midtone); }
+        .env-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sapphire-midtone); box-shadow: 0 0 6px var(--sapphire-midtone); }
+        .sidebar__about { font-size: 12px; line-height: 1.65; color: rgba(255,255,255,.3); }
+        .sidebar__about code { font-size: 11px; color: var(--sapphire-midtone); background: rgba(130,183,255,.1); padding: 1px 5px; border-radius: 3px; }
+        .sidebar__footer { padding: 14px 20px; font-size: 11px; color: rgba(255,255,255,.18); border-top: 1px solid rgba(255,255,255,.06); margin-top: auto; }
+
+        /* Agent switcher */
+        .agent-switcher { display: flex; gap: 3px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,.07); flex-shrink: 0; }
+        .agent-tab { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 4px; border-radius: 8px; text-decoration: none; font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.4); background: transparent; border: 1px solid transparent; transition: all 150ms; cursor: pointer; overflow: hidden; white-space: nowrap; }
+        .agent-tab:hover { color: rgba(255,255,255,.7); background: rgba(255,255,255,.05); }
+        .agent-tab.active { color: #fff; background: rgba(130,183,255,.12); border-color: rgba(130,183,255,.25); }
+        .agent-tab__icon { font-size: 11px; flex-shrink: 0; }
+        .agent-tab__label { letter-spacing: 0.01em; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Main */
+        .main { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 54px; background: var(--porcelain); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .topbar__title { font-family: var(--font-display); font-weight: 300; font-size: 20px; color: var(--charcoal); }
+        .topbar__title em { font-style: italic; color: var(--sapphire-shadow); }
+        .topbar__env { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--fg-muted); }
+        .topbar__env-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sapphire-shadow); box-shadow: 0 0 5px rgba(64,108,194,.5); }
+        .topbar__env-label { font-weight: 600; color: var(--sapphire-shadow); }
+
+        .chat-window { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+        .chat-window::-webkit-scrollbar { width: 5px; }
+        .chat-window::-webkit-scrollbar-thumb { background: var(--stone-midtone); border-radius: var(--r-pill); }
+
+        .msg-wrap { display: flex; flex-direction: column; max-width: 90%; }
+        .msg-wrap.me { align-self: flex-end; align-items: flex-end; }
+        .msg-wrap.bot { align-self: flex-start; align-items: flex-start; }
+        .msg-who { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; color: var(--stone-shadow); }
+        .msg-wrap.me .msg-who { color: var(--sapphire-shadow); }
+        .msg { padding: 10px 14px; border-radius: var(--r-lg); font-size: 13.5px; line-height: 1.5; word-break: break-word; }
+        .msg.me { background: var(--sapphire-shadow); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+        .msg.bot { background: var(--porcelain); color: var(--fg); border: 1px solid var(--border); border-left: 3px solid var(--sapphire-shadow); border-bottom-left-radius: 4px; box-shadow: var(--shadow-1); }
+        .msg.err-msg { background: var(--rose-highlight); border-color: var(--rose-midtone); border-left-color: var(--rose-shadow); color: #8b1c27; }
+
+        .typing-indicator { display: flex; align-items: center; gap: 10px; padding: 8px 4px; }
+        .typing-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sapphire-shadow); }
+        .typing-dots { display: flex; gap: 4px; }
+        .typing-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sapphire-midtone); animation: bounce 1.2s ease-in-out infinite; }
+        .typing-dot:nth-child(2) { animation-delay: .2s; }
+        .typing-dot:nth-child(3) { animation-delay: .4s; }
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+        /* Quick actions */
+        .quick-section { flex-shrink: 0; padding: 10px 24px; background: var(--porcelain); border-top: 1px solid var(--divider); }
+        .quick-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone-shadow); margin-bottom: 8px; }
+        .quick-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+        .qchip { padding: 4px 10px; border-radius: var(--r-pill); border: 1px solid var(--sapphire-shadow); background: transparent; font-family: var(--font-body); font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap; color: var(--sapphire-shadow); transition: background var(--dur-fast); }
+        .qchip:hover { background: var(--sapphire-highlight); }
+        .qchip.c-rev { color: var(--jade-shadow); border-color: var(--jade-shadow); }
+        .qchip.c-rev:hover { background: var(--jade-highlight); }
+        .qchip.c-comp { color: var(--lavender-shadow); border-color: var(--lavender-shadow); }
+        .qchip.c-comp:hover { background: var(--lavender-highlight); }
+        .qchip.c-addon { color: var(--orchid-shadow); border-color: var(--orchid-shadow); }
+        .qchip.c-addon:hover { background: var(--orchid-highlight); }
+
+        /* Input */
+        .input-bar { display: flex; gap: 8px; align-items: center; padding: 12px 24px 14px; background: var(--porcelain); border-top: 1px solid var(--divider); flex-shrink: 0; }
+        #msg { flex: 1; padding: 10px 16px; border: 1.5px solid var(--border-strong); border-radius: var(--r-pill); font-family: var(--font-body); font-size: 13.5px; color: var(--fg); background: var(--stone-highlight); outline: none; transition: border-color var(--dur-fast), background var(--dur-fast); }
+        #msg:focus { border-color: var(--sapphire-shadow); background: var(--porcelain); box-shadow: 0 0 0 3px rgba(130,183,255,.18); }
+        #msg::placeholder { color: var(--stone-shadow); }
+        #send { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border: none; border-radius: var(--r-pill); background: var(--sapphire-shadow); color: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; transition: background var(--dur-fast); white-space: nowrap; }
+        #send:hover:not(:disabled) { background: var(--accent-hover); box-shadow: var(--shadow-pop); }
+        #send:disabled { background: var(--sapphire-midtone); cursor: not-allowed; }
+        #send .icn { font-family: var(--font-icon); font-size: 17px; font-variation-settings: 'opsz' 24, 'wght' 200; font-style: normal; }
+
+        /* Rich result tables (LLM output) */
+        .sg-response { display: flex; flex-direction: column; gap: 14px; }
+        .sg-section { background: var(--porcelain); border: 1px solid var(--border); border-top: 3px solid var(--sapphire-shadow); border-radius: var(--r-md); padding: 13px 15px; }
+        .sg-title { margin: 0 0 10px; font-size: 10px; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.14em; }
+        .sg-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .sg-table th { background: var(--stone-highlight); color: var(--fg-muted); font-weight: 600; font-size: 11px; padding: 6px 10px; text-align: left; border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.05em; }
+        .sg-table td { padding: 7px 10px; border-bottom: 1px solid var(--divider); color: var(--fg); }
+        .sg-table tr:last-child td { border-bottom: none; }
+        .sg-table tr:hover td { background: var(--sapphire-highlight); }
+        .sg-note { margin-top: 10px; font-size: 12px; color: var(--fg-muted); font-style: italic; }
+        .sg-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+        .sg-stat { background: var(--stone-highlight); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; }
+        .sg-stat-val { font-size: 1.15rem; font-weight: 700; color: var(--charcoal); }
+        .sg-stat-lbl { font-size: 10px; color: var(--fg-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+    </style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar__brand">
+            <div class="sidebar__wordmark">CRS <em>Insights</em></div>
+            <div class="sidebar__product">Loyalty Intelligence</div>
+        </div>
+
+        <!-- Agent switcher -->
+        <div class="agent-switcher">
+            <a href="/loyalty-chat.html" class="agent-tab">
+                <span class="agent-tab__icon">&#x1F4AC;</span>
+                <span class="agent-tab__label">Concierge</span>
+            </a>
+            <a href="/insights-chat.html" class="agent-tab active">
+                <span class="agent-tab__icon">&#x1F4CA;</span>
+                <span class="agent-tab__label">Insights</span>
+            </a>
+            <a href="/property-pulse.html" class="agent-tab">
+                <span class="agent-tab__icon">&#x1F4C8;</span>
+                <span class="agent-tab__label">Pulse</span>
+            </a>
+        </div>
+
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">Environment</div>
+            <div class="ctrl-field">
+                <label class="ctrl-label">Database</label>
+                <select class="ctrl-select" id="dbEnv" onchange="updateEnvLabel()">
+                    <option value="LOCAL" selected>LOCAL — localhost tunnel</option>
+                </select>
+            </div>
+            <div class="env-pill" id="envPill">LOCAL</div>
+        </div>
+
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">About</div>
+            <p class="sidebar__about">
+                Ask questions about hotel reservations, loyalty players, comp nights,
+                addons, and revenue in plain English. The AI translates your question
+                to SQL, executes it safely (read-only), and presents the results.
+            </p>
+            <p class="sidebar__about" style="margin-top:10px">
+                Endpoint: <code>/api/insights</code>
+            </p>
+        </div>
+
+        <div class="sidebar__section">
+            <div class="sidebar__eyebrow">Try Asking</div>
+            <p class="sidebar__about" style="color:rgba(255,255,255,.45)">
+                <span style="display:block;margin-bottom:6px"><strong>&#x1F4B0; Revenue</strong></span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Top 10 players by revenue at DEMO1 last 6 months</span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Monthly revenue trend for DEMO2</span>
+                <span style="display:block;padding-left:8px;margin-bottom:8px">• Compare revenue this month vs last month</span>
+
+                <span style="display:block;margin-bottom:6px"><strong>&#x1F3AF; Loyalty</strong></span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Which loyalty offers have the highest redemption rate?</span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Comp night usage by segment at DEMO1</span>
+                <span style="display:block;padding-left:8px;margin-bottom:8px">• Players who upgraded tier this quarter</span>
+
+                <span style="display:block;margin-bottom:6px"><strong>&#x1F4CA; Analytics</strong></span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Booking channel mix breakdown</span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Addon attach rate by booking source</span>
+                <span style="display:block;padding-left:8px;margin-bottom:8px">• Cancellation patterns — which days have highest rate?</span>
+
+                <span style="display:block;margin-bottom:6px"><strong>&#x1F50D; Players</strong></span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Show players with 5+ stays who haven't visited in 60 days</span>
+                <span style="display:block;padding-left:8px;margin-bottom:3px">• Average stay value by tier code</span>
+                <span style="display:block;padding-left:8px">• Which players generate most addon revenue?</span>
+            </p>
+        </div>
+
+        <div class="sidebar__footer">
+            CRS Insights v1.0<br/>Read-only &middot; Max 200 rows &middot; PII masked
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="topbar">
+            <div class="topbar__title">Data <em>insights</em></div>
+            <div class="topbar__env">
+                <div class="topbar__env-dot"></div>
+                Database:&nbsp;<span class="topbar__env-label" id="dbLabel">LOCAL</span>
+            </div>
+        </div>
+
+        <div class="chat-window" id="chat"></div>
+
+        <!-- Quick actions -->
+        <div class="quick-section">
+            <div class="quick-eyebrow">Suggested questions</div>
+            <div class="quick-row">
+                <button class="qchip c-rev" data-q="Top 10 players by revenue at DEMO1 in the last 6 months">Top revenue players</button>
+                <button class="qchip c-rev" data-q="Show me monthly booking trends for DEMO1 over the last 12 months">Booking trends</button>
+                <button class="qchip c-rev" data-q="Average stay value by booking source (IBE vs CALL_CENTER vs OTA) in the last 6 months">Revenue by channel</button>
+            </div>
+            <div class="quick-row">
+                <button class="qchip c-addon" data-q="What are the most popular addons by booking count in the last 6 months?">Top addons</button>
+                <button class="qchip c-addon" data-q="Compare addon revenue between complimentary stays vs paid stays in the last 6 months">Comp vs paid addon $</button>
+                <button class="qchip c-addon" data-q="Which players have the highest addon spend in the last 6 months? Show top 15.">Top addon spenders</button>
+            </div>
+            <div class="quick-row">
+                <button class="qchip c-comp" data-q="How many comp nights were allocated per segment at DEMO1 in the last 3 months?">Comp by segment</button>
+                <button class="qchip c-comp" data-q="Show me players with more than 5 comp nights in the last month at DEMO1">High comp players</button>
+                <button class="qchip" data-q="Which offers have the highest redemption rate? Show offer code, redeemed count, and total count.">Offer redemption rates</button>
+            </div>
+            <div class="quick-row">
+                <button class="qchip" data-q="Players who haven't booked in 60+ days but have had 3+ stays in the last 12 months at DEMO1">At-risk frequent guests</button>
+                <button class="qchip" data-q="Average length of stay and lead time by property over the last 6 months">LOS &amp; lead time</button>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="input-bar">
+            <input id="msg" placeholder="Ask a data question..." autocomplete="off"/>
+            <button id="send"><span class="icn" aria-hidden="true">send</span> Query</button>
+        </div>
+    </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const chat = $('chat');
+let sessionId = 'insights-' + Date.now().toString(36);
+
+function updateEnvLabel() {
+    const env = $('dbEnv').value;
+    $('dbLabel').textContent = env;
+    $('envPill').textContent = env;
+}
+
+function formatBotText(text) {
+    if (/<(div|table|span|p|h[1-6])\b/i.test(text)) return text;
+    let html = text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code style="font-size:11px;background:#f0f4ff;padding:1px 4px;border-radius:3px">$1</code>')
+        .replace(/\n/g, '<br>');
+    return html;
+}
+
+function bubble(text, who) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-wrap ' + (who === 'me' ? 'me' : 'bot');
+    const label = document.createElement('div');
+    label.className = 'msg-who';
+    label.textContent = who === 'me' ? 'You' : 'Insights';
+    const body = document.createElement('div');
+    body.className = 'msg ' + (who === 'me' ? 'me' : 'bot');
+    if (who === 'bot') { body.innerHTML = formatBotText(text); } else { body.textContent = text; }
+    wrap.appendChild(label); wrap.appendChild(body);
+    chat.appendChild(wrap); chat.scrollTop = chat.scrollHeight;
+    return body;
+}
+
+function showTyping() {
+    const el = document.createElement('div');
+    el.className = 'typing-indicator';
+    el.innerHTML = '<span class="typing-label">Insights</span><div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+    chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+    return el;
+}
+
+async function send() {
+    const message = $('msg').value.trim();
+    if (!message) return;
+    const dbEnv = $('dbEnv').value;
+
+    bubble(message, 'me');
+    $('msg').value = '';
+    $('send').disabled = true;
+    const typing = showTyping();
+
+    const url = '/api/insights?session=' + encodeURIComponent(sessionId)
+        + '&dbEnv=' + encodeURIComponent(dbEnv)
+        + '&message=' + encodeURIComponent(message);
+
+    try {
+        const res = await fetch(url);
+        if (!res.ok) { typing.remove(); const b = bubble('Error ' + res.status + ': ' + (await res.text()), 'bot'); b.classList.add('err-msg'); return; }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let sseBuffer = '', accumulated = '', bodyEl = null;
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            sseBuffer += decoder.decode(value, { stream: true });
+            const lines = sseBuffer.split('\n');
+            sseBuffer = lines.pop();
+            for (const line of lines) {
+                if (!line.startsWith('data:')) continue;
+                const raw = line.slice(5).trim();
+                if (!raw || raw === '[DONE]') continue;
+                let chunk;
+                try { chunk = JSON.parse(raw).t ?? ''; } catch { chunk = raw; }
+                accumulated += chunk;
+                if (!bodyEl && accumulated.trim()) {
+                    typing.remove();
+                    const wrap = document.createElement('div'); wrap.className = 'msg-wrap bot';
+                    const lbl = document.createElement('div'); lbl.className = 'msg-who'; lbl.textContent = 'Insights';
+                    bodyEl = document.createElement('div'); bodyEl.className = 'msg bot';
+                    bodyEl.innerHTML = '<em style="color:var(--stone-shadow);font-size:12px">Querying...</em>';
+                    wrap.appendChild(lbl); wrap.appendChild(bodyEl); chat.appendChild(wrap); chat.scrollTop = chat.scrollHeight;
+                }
+            }
+        }
+        if (!bodyEl) typing.remove();
+        if (bodyEl) { bodyEl.innerHTML = formatBotText(accumulated || '(no response)'); }
+        else if (accumulated.trim()) { bubble(accumulated, 'bot'); }
+    } catch (e) {
+        typing.remove();
+        const b = bubble('Connection error: ' + e.message, 'bot');
+        b.classList.add('err-msg');
+    } finally {
+        $('send').disabled = false;
+        $('msg').focus();
+        chat.scrollTop = chat.scrollHeight;
+    }
+}
+
+$('send').addEventListener('click', send);
+$('msg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+document.querySelectorAll('.qchip').forEach(btn => {
+    btn.addEventListener('click', () => { $('msg').value = btn.dataset.q; send(); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Lumen — Loyalty Concierge | CRS Loyalty Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300&family=Inter:wght@300;400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&display=swap" rel="stylesheet"/>
+    <style>
+        /* =================================================================
+           Design System — CSS variables (inlined from colors_and_type.css)
+           Primary brand color is jade green; present in every touchpoint.
+           ================================================================= */
+        :root {
+            --font-display: 'Newsreader', 'Times New Roman', Georgia, serif;
+            --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --font-icon:    'Material Symbols Outlined';
+
+            --tracking-headline: -0.02em;
+            --tracking-body:     -0.01em;
+            --tracking-caption:  -0.005em;
+
+            /* Jade — mandatory in every touchpoint */
+            --jade-highlight: #cef3e5;
+            --jade-midtone:   #5bd6aa;
+            --jade-shadow:    #057a50;
+
+            /* Neutrals */
+            --charcoal:  #1e1e1e;
+            --porcelain: #ffffff;
+
+            /* Stone */
+            --stone-highlight: #f4f4f4;
+            --stone-midtone:   #dadada;
+            --stone-shadow:    #aaaaaa;
+
+            /* Secondary palettes */
+            --lavender-highlight: #efefff;
+            --lavender-midtone:   #c9cbff;
+            --lavender-shadow:    #454f8f;
+            --rose-highlight:     #ffebe8;
+            --rose-midtone:       #ffbdb3;
+            --rose-shadow:        #eb8f94;
+            --sapphire-highlight: #d9e9ff;
+            --sapphire-midtone:   #82b7ff;
+            --sapphire-shadow:    #406cc2;
+            --orchid-highlight:   #fae4f7;
+            --orchid-midtone:     #eda6e4;
+            --orchid-shadow:      #b86bad;
+
+            /* Semantic tokens */
+            --bg:           var(--porcelain);
+            --bg-muted:     var(--stone-highlight);
+            --fg:           var(--charcoal);
+            --fg-muted:     #555555;
+            --fg-subtle:    var(--stone-shadow);
+            --accent:       var(--jade-shadow);
+            --accent-hover: #04643f;
+            --border:       #e6e6e6;
+            --border-strong: var(--stone-midtone);
+            --divider:      #ececec;
+
+            /* Spacing (4px base) */
+            --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+            --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+            /* Radii */
+            --r-xs: 4px;  --r-sm: 8px;  --r-md: 14px; --r-lg: 20px;
+            --r-xl: 28px; --r-pill: 999px;
+
+            /* Shadows */
+            --shadow-1:   0 1px 2px rgba(30,30,30,.04), 0 1px 1px rgba(30,30,30,.03);
+            --shadow-2:   0 4px 10px rgba(30,30,30,.05), 0 1px 2px rgba(30,30,30,.04);
+            --shadow-pop: 0 24px 60px rgba(5,122,80,.18), 0 2px 8px rgba(30,30,30,.06);
+
+            /* Motion */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --dur-fast: 120ms;
+            --dur-base: 220ms;
+        }
+
+        /* =================================================================
+           Reset & base
+           ================================================================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--fg);
+            background: var(--stone-highlight);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* =================================================================
+           Shell — sidebar + main two-column layout
+           ================================================================= */
+        .shell {
+            display: grid;
+            grid-template-columns: 272px 1fr;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* =================================================================
+           Sidebar
+           ================================================================= */
+        .sidebar {
+            background: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-right: 1px solid rgba(255,255,255,.05);
+        }
+
+        .sidebar__brand {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            flex-shrink: 0;
+        }
+        .sidebar__wordmark {
+            font-family: var(--font-display);
+            font-weight: 200;
+            font-size: 23px;
+            letter-spacing: -0.02em;
+            color: #fff;
+            line-height: 1;
+        }
+        .sidebar__wordmark em {
+            color: var(--jade-midtone);
+            font-style: normal;
+        }
+        .sidebar__product {
+            margin-top: 5px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.35);
+        }
+
+        .sidebar__body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+        .sidebar__body::-webkit-scrollbar { width: 3px; }
+        .sidebar__body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: var(--r-pill); }
+
+        .sidebar__section {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .sidebar__eyebrow {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.3);
+            margin-bottom: 12px;
+        }
+
+        /* Form controls */
+        .ctrl-field { margin-bottom: 12px; }
+        .ctrl-field:last-child { margin-bottom: 0; }
+
+        .ctrl-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255,255,255,.45);
+            margin-bottom: 5px;
+            letter-spacing: 0.01em;
+        }
+        .ctrl-row { display: flex; gap: 6px; }
+
+        .ctrl-input,
+        .ctrl-select {
+            width: 100%;
+            padding: 8px 10px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: var(--r-sm);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 12px;
+            outline: none;
+            transition: border-color var(--dur-fast);
+        }
+        .ctrl-input:focus,
+        .ctrl-select:focus  { border-color: var(--jade-midtone); }
+        .ctrl-input::placeholder { color: rgba(255,255,255,.2); }
+
+        .ctrl-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 28px;
+        }
+        .ctrl-select option { background: #2a2a2a; color: #fff; }
+
+        .btn-new {
+            padding: 7px 12px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: var(--r-sm);
+            color: rgba(255,255,255,.55);
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background var(--dur-fast), color var(--dur-fast);
+            flex-shrink: 0;
+        }
+        .btn-new:hover {
+            background: rgba(255,255,255,.13);
+            color: #fff;
+        }
+
+        /* Env status pill */
+        .env-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: var(--r-pill);
+            background: rgba(5,122,80,.18);
+            border: 1px solid rgba(91,214,170,.22);
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--jade-midtone);
+        }
+        .env-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--jade-midtone);
+            box-shadow: 0 0 6px var(--jade-midtone);
+        }
+
+        /* About blurb */
+        .sidebar__about {
+            font-size: 12px;
+            line-height: 1.65;
+            color: rgba(255,255,255,.3);
+        }
+        .sidebar__about code {
+            font-size: 11px;
+            color: var(--jade-midtone);
+            background: rgba(91,214,170,.1);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .sidebar__footer {
+            padding: 14px 20px;
+            font-size: 11px;
+            color: rgba(255,255,255,.18);
+            border-top: 1px solid rgba(255,255,255,.06);
+            flex-shrink: 0;
+            line-height: 1.5;
+        }
+
+        /* Agent switcher — navigate between Concierge, Insights, Pulse and Engineering (2 x 2 grid) */
+        .agent-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+            padding: 10px 10px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            flex-shrink: 0;
+        }
+        .agent-tab {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 7px 4px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 10.5px;
+            font-weight: 500;
+            color: rgba(255,255,255,.4);
+            background: transparent;
+            border: 1px solid transparent;
+            transition: all 150ms;
+            cursor: pointer;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .agent-tab:hover {
+            color: rgba(255,255,255,.7);
+            background: rgba(255,255,255,.05);
+        }
+        .agent-tab.active {
+            color: #fff;
+            background: rgba(91,214,170,.12);
+            border-color: rgba(91,214,170,.25);
+        }
+        .agent-tab__icon { font-size: 11px; flex-shrink: 0; }
+        .agent-tab__label { letter-spacing: 0.01em; overflow: hidden; text-overflow: ellipsis; }
+
+        /* =================================================================
+           Main — topbar + chat + quick actions + input
+           ================================================================= */
+        .main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 54px;
+            background: var(--porcelain);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+            gap: 16px;
+        }
+        .topbar__title {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+            color: var(--charcoal);
+        }
+        .topbar__title em {
+            font-style: italic;
+            color: var(--jade-shadow);
+        }
+        .topbar__env {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--fg-muted);
+        }
+        .topbar__env-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--jade-shadow);
+            box-shadow: 0 0 5px rgba(5,122,80,.5);
+        }
+        .topbar__env-label { font-weight: 600; color: var(--jade-shadow); }
+
+        /* Chat window */
+        .chat-window {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .chat-window::-webkit-scrollbar { width: 5px; }
+        .chat-window::-webkit-scrollbar-track { background: transparent; }
+        .chat-window::-webkit-scrollbar-thumb { background: var(--stone-midtone); border-radius: var(--r-pill); }
+
+        /* Message wrappers */
+        .rag-sources { margin-top: 10px; font-size: 12px; color: var(--stone-shadow); }
+        .rag-sources summary { cursor: pointer; user-select: none; }
+        .rag-source { margin-top: 6px; padding-left: 8px; border-left: 2px solid var(--stone-shadow); }
+        .rag-snippet { margin-top: 2px; font-style: italic; }
+        .msg-wrap {
+            display: flex;
+            flex-direction: column;
+            max-width: 84%;
+        }
+        .msg-wrap.me  { align-self: flex-end; align-items: flex-end; }
+        .msg-wrap.bot { align-self: flex-start; align-items: flex-start; }
+
+        .msg-who {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: var(--fg-subtle);
+        }
+        .msg-wrap.me .msg-who { color: var(--jade-shadow); }
+
+        /* Bubbles */
+        .msg {
+            padding: 10px 14px;
+            border-radius: var(--r-lg);
+            font-size: 13.5px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .msg.me {
+            background: var(--jade-shadow);
+            color: #fff;
+            border-bottom-right-radius: var(--r-xs);
+            white-space: pre-wrap;
+        }
+        .msg.bot {
+            background: var(--porcelain);
+            color: var(--fg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--jade-shadow);
+            border-bottom-left-radius: var(--r-xs);
+            white-space: normal;
+            box-shadow: var(--shadow-1);
+        }
+        .msg.err-msg {
+            background: var(--rose-highlight);
+            border-color: var(--rose-midtone);
+            border-left-color: var(--rose-shadow);
+            color: #8b1c27;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 4px;
+        }
+        .typing-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--jade-shadow);
+        }
+        .typing-dots { display: flex; gap: 4px; }
+        .typing-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--jade-midtone);
+            animation: lumen-bounce 1.2s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: .2s; }
+        .typing-dot:nth-child(3) { animation-delay: .4s; }
+        @keyframes lumen-bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30%           { transform: translateY(-6px); }
+        }
+
+        /* =================================================================
+           Quick actions bar
+           ================================================================= */
+        .quick-section {
+            flex-shrink: 0;
+            padding: 10px 24px 10px;
+            background: var(--porcelain);
+            border-top: 1px solid var(--divider);
+        }
+        .quick-eyebrow {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--stone-shadow);
+            margin-bottom: 8px;
+        }
+        .quick-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 118px;
+            overflow-y: auto;
+        }
+        .quick-groups::-webkit-scrollbar { width: 3px; }
+        .quick-groups::-webkit-scrollbar-thumb { background: var(--stone-midtone); border-radius: var(--r-pill); }
+        .quick-row { display: flex; gap: 5px; flex-wrap: wrap; }
+
+        .qchip {
+            padding: 4px 10px;
+            border-radius: var(--r-pill);
+            border: 1px solid var(--border);
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+        }
+        /* Loyalty — jade */
+        .qchip.c-loyalty { color: var(--jade-shadow); border-color: var(--jade-shadow); }
+        .qchip.c-loyalty:hover { background: var(--jade-highlight); }
+        /* Stay — sapphire */
+        .qchip.c-stay { color: var(--sapphire-shadow); border-color: var(--sapphire-shadow); }
+        .qchip.c-stay:hover { background: var(--sapphire-highlight); }
+        /* Comp — lavender */
+        .qchip.c-comp { color: var(--lavender-shadow); border-color: var(--lavender-shadow); }
+        .qchip.c-comp:hover { background: var(--lavender-highlight); }
+        /* Preferences — orchid */
+        .qchip.c-prefs { color: var(--orchid-shadow); border-color: var(--orchid-shadow); }
+        .qchip.c-prefs:hover { background: var(--orchid-highlight); }
+
+        /* Reservations — rose */
+        .qchip.c-res { color: var(--rose-shadow); border-color: var(--rose-shadow); }
+        .qchip.c-res:hover { background: var(--rose-highlight); }
+
+        /* =================================================================
+           Input bar
+           ================================================================= */
+        /* Confirmed booking summary (replaces the review card) */
+        .booking-confirmed { border-left: 4px solid var(--jade-shadow); }
+        .booking-confirmed h3 { margin: 0 0 8px; color: var(--jade-shadow); }
+        .booking-confirmed p { margin: 4px 0; }
+        .booking-confirmed .booking-code { font-size: 16px; margin-bottom: 8px; }
+
+        /* Payment method: the card goes to the tokenizer in the page, never to the chat */
+        #pay {
+            padding: 9px 14px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--r-pill);
+            background: var(--porcelain);
+            color: var(--fg);
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #pay:hover:not(:disabled) { border-color: var(--jade-shadow); }
+        #pay:disabled { opacity: .55; cursor: not-allowed; }
+        #pay.has-card { border-color: var(--jade-shadow); color: var(--jade-shadow); }
+        .pay-dialog {
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 20px 22px;
+            width: min(420px, 92vw);
+            font-family: var(--font-body);
+            color: var(--fg);
+        }
+        .pay-dialog::backdrop { background: rgba(0, 0, 0, .35); }
+        .pay-dialog h3 { margin: 0 0 6px; font-size: 16px; }
+        .pay-dialog .pay-note { margin: 0 0 12px; font-size: 12.5px; color: var(--stone-shadow); line-height: 1.45; }
+        .pay-dialog label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+        .pay-dialog input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: var(--font-body);
+        }
+        .pay-row { display: flex; gap: 10px; }
+        .pay-row > div { flex: 1; }
+        .pay-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+        .pay-actions button {
+            padding: 9px 16px;
+            border-radius: var(--r-pill);
+            border: 1.5px solid var(--border-strong);
+            background: var(--porcelain);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pay-actions button.primary { background: var(--jade-shadow); border-color: var(--jade-shadow); color: #fff; }
+        .pay-actions button:disabled { opacity: .6; cursor: not-allowed; }
+        #payStatus { min-height: 18px; margin-top: 10px; font-size: 12.5px; color: #b45309; }
+        .input-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 12px 24px 14px;
+            background: var(--porcelain);
+            border-top: 1px solid var(--divider);
+            flex-shrink: 0;
+        }
+        #msg {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--r-pill);
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            color: var(--fg);
+            background: var(--stone-highlight);
+            outline: none;
+            transition: border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast);
+        }
+        #msg:focus {
+            border-color: var(--jade-shadow);
+            background: var(--porcelain);
+            box-shadow: 0 0 0 3px rgba(91,214,170,.18);
+        }
+        #msg::placeholder { color: var(--stone-shadow); }
+
+        #send {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--r-pill);
+            background: var(--jade-shadow);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--dur-fast), box-shadow var(--dur-fast);
+            white-space: nowrap;
+        }
+        #send:hover:not(:disabled) {
+            background: var(--accent-hover);
+            box-shadow: var(--shadow-pop);
+        }
+        #send:disabled {
+            background: var(--jade-midtone);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        #send .icn {
+            font-family: var(--font-icon);
+            font-size: 17px;
+            font-variation-settings: 'opsz' 24, 'wght' 200, 'FILL' 0, 'GRAD' 0;
+            font-style: normal;
+        }
+
+        /* =================================================================
+           Stay Visualizer image
+           ================================================================= */
+        .genimg {
+            display: block;
+            margin-top: 10px;
+            width: 240px;
+            max-width: 100%;
+            border-radius: var(--r-md);
+            border: 1px solid var(--border);
+        }
+        .imgwrap { margin-top: 8px; }
+        .imgloading { font-size: 12px; color: var(--fg-muted); font-style: italic; }
+
+        /* =================================================================
+           Rich player-data HTML components
+           Class names MUST stay identical — backend generates HTML using them.
+           ================================================================= */
+        .sg-response { display: flex; flex-direction: column; gap: 14px; }
+
+        .sg-section {
+            background: var(--porcelain);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--jade-shadow);
+            border-radius: var(--r-md);
+            padding: 13px 15px;
+        }
+        .sg-title {
+            margin: 0 0 10px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+
+        /* Table */
+        .sg-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .sg-table th {
+            background: var(--stone-highlight);
+            color: var(--fg-muted);
+            font-weight: 600;
+            font-size: 11px;
+            padding: 6px 10px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .sg-table td { padding: 7px 10px; border-bottom: 1px solid var(--divider); color: var(--fg); }
+        .sg-table tr:last-child td { border-bottom: none; }
+        .sg-table tr:hover td { background: var(--jade-highlight); }
+
+        /* Bar chart */
+        .sg-bars { display: flex; flex-direction: column; gap: 8px; }
+        .sg-bar-row { display: grid; grid-template-columns: 130px 1fr 90px; align-items: center; gap: 8px; }
+        .sg-bar-label { font-size: 12px; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sg-bar-track { background: var(--stone-highlight); border-radius: var(--r-pill); height: 10px; }
+        .sg-bar-fill  { background: linear-gradient(90deg, var(--jade-midtone), var(--jade-shadow)); border-radius: var(--r-pill); height: 10px; transition: width .4s ease; }
+        .sg-bar-val   { font-size: 11px; color: var(--fg-muted); text-align: right; }
+
+        /* Stat grid */
+        .sg-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+        .sg-stat { background: var(--stone-highlight); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; }
+        .sg-stat-val { font-size: 1.15rem; font-weight: 700; color: var(--charcoal); }
+        .sg-stat-lbl { font-size: 10px; color: var(--fg-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* Persona badge */
+        .sg-persona-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .sg-persona {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--r-pill);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .sg-persona-high-value { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .sg-persona-addon      { background: var(--orchid-highlight);   color: var(--orchid-shadow);   border: 1px solid var(--orchid-midtone); }
+        .sg-persona-comped     { background: var(--jade-highlight);     color: var(--jade-shadow);     border: 1px solid var(--jade-midtone); }
+        .sg-persona-upsell     { background: var(--sapphire-highlight); color: var(--sapphire-shadow); border: 1px solid var(--sapphire-midtone); }
+        .sg-persona-extended   { background: var(--rose-highlight);     color: var(--rose-shadow);     border: 1px solid var(--rose-midtone); }
+        .sg-persona-budget     { background: var(--stone-highlight);    color: var(--fg-muted);        border: 1px solid var(--stone-midtone); }
+        .sg-persona-repeat     { background: var(--jade-highlight);     color: var(--jade-shadow);     border: 1px solid var(--jade-midtone); }
+        .sg-persona-occasional { background: var(--stone-highlight);    color: var(--fg-subtle);       border: 1px solid var(--border); }
+        .sg-persona-none       { background: var(--stone-highlight);    color: var(--stone-shadow);    border: 1px solid var(--border); }
+
+        /* Note */
+        .sg-note { margin: 8px 0 0; font-size: 11.5px; color: var(--fg-muted); font-style: italic; }
+
+        /* Availability room cards. Model HTML keeps only class attributes, so the look lives here. */
+        .sg-room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+        .sg-room-card {
+            background: var(--porcelain);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 12px 14px;
+        }
+        .sg-room-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+        .sg-room-name { font-size: 14.5px; font-weight: 700; color: var(--charcoal); }
+        .sg-code {
+            display: inline-block;
+            font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+            font-size: 11px;
+            color: #fff;
+            background: var(--charcoal);
+            border-radius: 4px;
+            padding: 1px 6px;
+        }
+        .sg-rate-line {
+            font-size: 11px;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .sg-room-table td:first-child { color: var(--fg-muted); width: 48%; }
+        .sg-room-table td:last-child { font-weight: 600; white-space: nowrap; }
+        .sg-price { color: var(--jade-shadow); font-weight: 700; }
+        .sg-badge-comp {
+            display: inline-block;
+            background: var(--jade-shadow);
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+        /* Flowchart (Mermaid SVG) shown under an answer */
+        .flow-wrap {
+            margin-top: 10px; padding: 10px; overflow-x: auto;
+            background: var(--stone-highlight); border: 1px solid var(--border);
+            border-top: 3px solid var(--sapphire-shadow); border-radius: var(--r-sm);
+        }
+        .flow-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .flow-src { margin: 0; font-size: 11.5px; white-space: pre-wrap; color: var(--fg-muted); }
+        /* Knowledge-base (RAG) answer card: title bar, coloured sections, bullets, callouts.
+           Class names are referenced by the KNOWLEDGE ANSWER CARD in loyaltyConciergeTemplate.st. */
+        .kb-answer { display: flex; flex-direction: column; gap: 10px; }
+        .kb-title {
+            margin: 0; padding: 9px 13px;
+            font-size: 15px; font-weight: 700; color: #fff;
+            letter-spacing: var(--tracking-headline);
+            background: linear-gradient(90deg, var(--jade-shadow), var(--sapphire-shadow));
+            border-radius: var(--r-sm);
+        }
+        .kb-lead { margin: 0; font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+        .kb-section {
+            background: var(--stone-highlight);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--jade-shadow);
+            border-radius: var(--r-sm);
+            padding: 10px 13px;
+        }
+        .kb-section:nth-of-type(4n+2) { border-left-color: var(--sapphire-shadow); }
+        .kb-section:nth-of-type(4n+3) { border-left-color: var(--orchid-shadow); }
+        .kb-section:nth-of-type(4n+4) { border-left-color: var(--lavender-shadow); }
+        .kb-sub {
+            margin: 0 0 6px; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em; color: var(--jade-shadow);
+        }
+        .kb-section:nth-of-type(4n+2) .kb-sub { color: var(--sapphire-shadow); }
+        .kb-section:nth-of-type(4n+3) .kb-sub { color: var(--orchid-shadow); }
+        .kb-section:nth-of-type(4n+4) .kb-sub { color: var(--lavender-shadow); }
+        .kb-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+        .kb-list li { margin: 3px 0; }
+        .kb-list li::marker { color: var(--jade-shadow); font-weight: 700; }
+        .kb-list ul { margin: 3px 0; padding-left: 16px; list-style: circle; }
+        .kb-answer strong { color: var(--jade-shadow); }
+        .kb-callout { border: 1px solid; border-radius: var(--r-sm); padding: 8px 12px; font-size: 12.5px; line-height: 1.45; }
+        .kb-callout strong { color: inherit; }
+        .kb-warn { background: #fefce8; border-color: #fde68a; color: #78350f; }
+        .kb-info { background: var(--sapphire-highlight); border-color: var(--sapphire-midtone); color: var(--sapphire-shadow); }
+        .kb-tip  { background: var(--jade-highlight); border-color: var(--jade-midtone); color: var(--jade-shadow); }
+
+        /* Comp restriction rule pills (sg-pill / sg-pill-warn / sg-pill-info) */
+        .sg-pill      { background:#f1f5f9; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; min-width:110px; }
+        .sg-pill-warn { background:#fefce8; border:1px solid #fde68a; border-radius:8px; padding:8px 12px; min-width:130px; }
+        .sg-pill-info { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 12px; min-width:130px; }
+        .sg-pill > .lbl      { font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.5px; }
+        .sg-pill > .val      { font-size:16px; font-weight:700; color:#1e293b; margin-top:2px; }
+        .sg-pill > .sub      { font-size:10px; color:#94a3b8; margin-top:2px; }
+        .sg-pill-warn > .lbl { font-size:10px; color:#92400e; text-transform:uppercase; letter-spacing:.5px; }
+        .sg-pill-warn > .val { font-size:16px; font-weight:700; color:#78350f; margin-top:2px; }
+        .sg-pill-warn > .sub { font-size:10px; color:#92400e; margin-top:2px; }
+        .sg-pill-info > .lbl { font-size:10px; color:#1e40af; text-transform:uppercase; letter-spacing:.5px; }
+        .sg-pill-info > .val { font-size:16px; font-weight:700; color:#1e3a8a; margin-top:2px; }
+        .sg-pill-info > .sub { font-size:10px; color:#3b82f6; margin-top:2px; }
+    </style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────── -->
+    <aside class="sidebar">
+
+        <div class="sidebar__brand">
+            <div class="sidebar__wordmark">CRS <em>·</em> Lumen</div>
+            <div class="sidebar__product">Loyalty Intelligence</div>
+        </div>
+
+        <!-- Agent switcher -->
+        <div class="agent-switcher">
+            <a href="/loyalty-chat.html" class="agent-tab active">
+                <span class="agent-tab__icon">&#x1F4AC;</span>
+                <span class="agent-tab__label">Concierge</span>
+            </a>
+            <a href="/insights-chat.html" class="agent-tab">
+                <span class="agent-tab__icon">&#x1F4CA;</span>
+                <span class="agent-tab__label">Insights</span>
+            </a>
+            <a href="/property-pulse.html" class="agent-tab">
+                <span class="agent-tab__icon">&#x1F4C8;</span>
+                <span class="agent-tab__label">Pulse</span>
+            </a>
+            <a href="/engineering-chat.html" class="agent-tab">
+                <span class="agent-tab__icon">&#x1F6E0;</span>
+                <span class="agent-tab__label">Engineering</span>
+            </a>
+        </div>
+
+        <div class="sidebar__body">
+
+            <!-- Session controls -->
+            <div class="sidebar__section">
+                <div class="sidebar__eyebrow">Session</div>
+
+                <div class="ctrl-field">
+                    <label class="ctrl-label" for="acct">Caller ID</label>
+                    <div class="ctrl-row">
+                        <input class="ctrl-input" id="acct" placeholder="auto-generated UUID"/>
+                        <button type="button" id="newSession" class="btn-new" title="Start new session">New</button>
+                    </div>
+                </div>
+
+                <div class="ctrl-field">
+                    <label class="ctrl-label" for="props">Property codes (optional)</label>
+                    <input class="ctrl-input" id="props" placeholder="DEMO1,DEMO3"/>
+                </div>
+            </div>
+
+            <!-- Environment -->
+            <div class="sidebar__section">
+                <div class="sidebar__eyebrow">Environment</div>
+                <div class="ctrl-field">
+                    <label class="ctrl-label" for="env">Active environment</label>
+                    <select class="ctrl-select" id="env">
+                        <option value="LOCAL" selected>LOCAL</option>
+                    </select>
+                </div>
+                <div class="env-pill" id="envBadge">LOCAL</div>
+            </div>
+
+            <!-- About -->
+            <div class="sidebar__section">
+                <div class="sidebar__eyebrow">About</div>
+                <div class="sidebar__about">
+                    Browser chat over <code>/api/loyalty</code>.
+                    Keep the same Caller ID for the whole session — it identifies the
+                    chat user and ties together memory and the resolved loyalty account.
+                </div>
+            </div>
+
+            <div class="sidebar__section">
+                <div class="sidebar__eyebrow">Try Asking</div>
+                <div class="sidebar__about" style="color:rgba(255,255,255,.45)">
+                    <div style="margin-bottom:6px">&#x1F464; <strong>Player Lookup</strong></div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Find loyalty member Ava Reynolds</div>
+                    <div style="margin-bottom:4px;padding-left:8px">• What's my tier and points?</div>
+                    <div style="margin-bottom:10px;padding-left:8px">• Show my player profile</div>
+
+                    <div style="margin-bottom:6px">&#x1F381; <strong>Offers & Eligibility</strong></div>
+                    <div style="margin-bottom:4px;padding-left:8px">• What offers do I have?</div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Can I redeem DEMO1AXX?</div>
+                    <div style="margin-bottom:10px;padding-left:8px">• Which offer rate plans are available?</div>
+
+                    <div style="margin-bottom:6px">&#x1F3E8; <strong>Availability & Booking</strong></div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Check availability for DEMO1AXX next weekend</div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Show tax and policy for that room</div>
+                    <div style="margin-bottom:10px;padding-left:8px">• Book it for me</div>
+
+                    <div style="margin-bottom:6px">&#x1F50D; <strong>Reservations</strong></div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Look up reservation for John Smith</div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Find bookings checking in next week</div>
+                    <div style="margin-bottom:10px;padding-left:8px">• Show details for #1</div>
+
+                    <div style="margin-bottom:6px">&#x1F9E0; <strong>AI Intelligence</strong></div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Rank my offers by likelihood</div>
+                    <div style="margin-bottom:4px;padding-left:8px">• Am I at risk of churning?</div>
+                    <div style="padding-left:8px">• What's the best action for me?</div>
+                </div>
+            </div>
+
+        </div><!-- /sidebar__body -->
+
+        <div class="sidebar__footer">
+            hotel-ai-agent &middot; Spring AI + OpenAI
+        </div>
+    </aside>
+
+    <!-- ── Main ─────────────────────────────────────────────────── -->
+    <main class="main">
+
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar__title">Loyalty <em>concierge</em></div>
+            <div class="topbar__env">
+                <div class="topbar__env-dot"></div>
+                Connected to&nbsp;<span class="topbar__env-label" id="dbLabel">LOCAL</span>
+            </div>
+        </div>
+
+        <!-- Chat messages -->
+        <div class="chat-window" id="chat"></div>
+
+        <!-- Quick actions -->
+        <div class="quick-section">
+            <div class="quick-eyebrow">Quick actions</div>
+            <div class="quick-groups">
+
+                <!-- Loyalty -->
+                <div class="quick-row">
+                    <button class="qchip c-loyalty" data-q="What's my tier and points, and what offers do I have?">Tier &amp; offers</button>
+                    <button class="qchip c-loyalty" data-q="How many active offers do I have?">Active offers</button>
+                    <button class="qchip c-loyalty" data-q="Is the DEMO1AXX offer active for me?">Check DEMO1AXX</button>
+                    <button class="qchip c-loyalty" data-q="What loyalty offers has this player redeemed in the last 12 months?">Offer redemptions</button>
+                </div>
+
+                <!-- Player Intelligence -->
+                <div class="quick-row">
+                    <button class="qchip c-loyalty" data-q="Tell me about this player. Give me their full profile, travel style, behavioral segments, key insights, and personalized recommendations." style="font-weight:600">✦ Player intelligence</button>
+                </div>
+
+                <!-- Preferences -->
+                <div class="quick-row">
+                    <button class="qchip c-prefs" data-q="Show me this player's full preferences">Preferences</button>
+                    <button class="qchip c-prefs" data-q="What addons does this player tend to book? Show me the affinity chart.">Addon affinity</button>
+                    <button class="qchip c-prefs" data-q="Show addon affinity broken down by property for the last 12 months">Addons by property</button>
+                </div>
+
+                <!-- Stay -->
+                <div class="quick-row">
+                    <button class="qchip c-stay" data-q="Give me a full stay profile and persona for this player over the last 12 months">Stay profile</button>
+                    <button class="qchip c-stay" data-q="Show me the last 10 reservations for this player">Reservation history</button>
+                    <button class="qchip c-stay" data-q="How many comped nights does this player have over the last 12 months?">Night profile</button>
+                    <button class="qchip c-stay" data-q="Break down this player's stay history by property over the last 12 months">By property</button>
+                </div>
+
+                <!-- Reservations -->
+                <div class="quick-row">
+                    <button class="qchip c-res" data-q="Look up my reservation">🔍 Look up reservation</button>
+                    <button class="qchip c-res" data-q="Find reservation for confirmation code ABC12345">By confirmation code</button>
+                    <button class="qchip c-res" data-q="Find reservations for guest John Smith">By guest name</button>
+                </div>
+
+                <!-- Comp -->
+                <div class="quick-row">
+                    <button class="qchip c-comp" data-q="Summarise comp nights for this player in the last 3 months at DEMO1, their segmentId is 4">Comp night report</button>
+                    <button class="qchip c-comp" data-q="How many more comp nights can player 1111 book for next week at DEMO1? Their segmentId is 4.">Next week allowance</button>
+                    <button class="qchip c-comp" data-q="Summarise comp nights for this player in the last 3 months">Comp summary</button>
+                    <button class="qchip c-comp" data-q="Show comp nights for this player from 2026-01-01 to 2026-06-14">Comp (date range)</button>
+                    <button class="qchip c-comp" data-q="Is comp restrictions enabled for this property?">Comp restrictions?</button>
+                    <button class="qchip c-comp" data-q="Show all comp restriction rules for this property">Property comp rules</button>
+                    <button class="qchip c-comp" data-q="What are the comp night limits for segment 4 at this property?">Segment comp rule</button>
+                    <button class="qchip c-comp" data-q="Can this player book comp nights for 2026-07-10 to 2026-07-12? Use their accountId, segmentId 4, and this property.">Check comp eligibility</button>
+                </div>
+
+            </div><!-- /quick-groups -->
+        </div><!-- /quick-section -->
+
+        <!-- Input bar -->
+        <div class="input-bar">
+            <input id="msg" placeholder="Ask about a loyalty account…" autocomplete="off"/>
+            <button id="pay" type="button" disabled title="Add the card for this booking. It does not go through the chat.">Add payment method</button>
+            <dialog id="payDialog" class="pay-dialog" aria-labelledby="payTitle">
+                <form id="payForm" autocomplete="off">
+                    <h3 id="payTitle">Add a payment method</h3>
+                    <p class="pay-note" id="payNote"></p>
+                    <label for="payNumber">Card number</label>
+                    <input id="payNumber" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="4111 1111 1111 1111"/>
+                    <div class="pay-row">
+                        <div><label for="payMonth">Expiry month</label>
+                            <input id="payMonth" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="MM"/></div>
+                        <div><label for="payYear">Expiry year</label>
+                            <input id="payYear" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="YYYY"/></div>
+                    </div>
+                    <p id="payStatus" role="status"></p>
+                    <div class="pay-actions">
+                        <button type="button" id="payCancel">Cancel</button>
+                        <button type="submit" id="paySave" class="primary">Save card</button>
+                    </div>
+                </form>
+            </dialog>
+            <button id="send">
+                <span class="icn" aria-hidden="true">send</span>
+                Send
+            </button>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    /* ── Helpers ─────────────────────────────────────────────────── */
+    const $ = id => document.getElementById(id);
+    const chat = $('chat');
+
+    /**
+     * Convert whatever Lumen returns into renderable HTML.
+     * If it already contains HTML tags → render as-is.
+     * Otherwise convert basic markdown so ** bold **, line-breaks, and
+     * lists display correctly when the LLM ignores the HTML instruction.
+     */
+    function formatBotText(text) {
+        if (/<(div|table|span|p|h[1-6])\b/i.test(text)) return sanitizeModelHtml(text);
+        let html = text
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g,     '<em>$1</em>')
+            .replace(/`([^`]+)`/g,     '<code>$1</code>')
+            .replace(/^\s*(\d+)\.\s+(.+)$/gm, '<li>$2</li>')
+            .replace(/^\s*[-•]\s+(.+)$/gm,    '<li>$1</li>')
+            .replace(/(<li>.*?<\/li>(\n|$))+/gs, m => '<ul>' + m + '</ul>')
+            .replace(/\n/g, '<br>');
+        return sanitizeModelHtml(html);
+    }
+
+    // Model output is untrusted. Permit presentation elements only: no scripts,
+    // event handlers, links, forms or controls that could impersonate confirmation.
+    function sanitizeModelHtml(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const allowed = new Set(['DIV','SPAN','P','BR','STRONG','B','EM','I','UL','OL','LI',
+            'TABLE','THEAD','TBODY','TR','TH','TD','H1','H2','H3','H4','H5','H6','CODE','PRE','HR']);
+        function clean(node) {
+            for (const child of [...node.children]) {
+                if (!allowed.has(child.tagName)) { child.remove(); continue; }
+                for (const attr of [...child.attributes]) {
+                    if (attr.name !== 'class') child.removeAttribute(attr.name);
+                }
+                clean(child);
+            }
+        }
+        clean(doc.body);
+        return doc.body.innerHTML;
+    }
+
+    let confirmationCard = null;
+    function clearConfirmation() {
+        if (confirmationCard) confirmationCard.remove();
+        confirmationCard = null;
+    }
+    /* The lines of the confirmed-booking card. `result` is what CRS returned for the new reservation;
+       `review` is the draft the user just confirmed, used only where CRS returned nothing. */
+    function bookingSummaryLines(result, review) {
+        const money = n => (typeof n === 'number' && n > 0) ? n.toFixed(2) + (review.currency ? ' ' + review.currency : '') : null;
+        const name = [result.firstName, result.lastName].filter(Boolean).join(' ')
+            || [review.guest && review.guest.firstName, review.guest && review.guest.lastName].filter(Boolean).join(' ');
+        const property = [result.propertyName, result.propertyCode ? '(' + result.propertyCode + ')' : null]
+            .filter(Boolean).join(' ') || review.propertyCode;
+        const room = result.roomTypeName
+            ? result.roomTypeName + ' (' + [review.roomCode, review.ratePlanCode].filter(Boolean).join(' / ') + ')'
+            : [review.roomCode, review.ratePlanCode].filter(Boolean).join(' / ');
+        const adults = result.numberOfAdults || review.adults || 0;
+        const children = result.numberOfChildren || review.children || 0;
+        const lines = [
+            ['Confirmation code', result.confirmationCode],
+            ['Status', result.status],
+            ['Property', property],
+            ['Room', room],
+            ['Stay', (result.arrivalDate || review.arrivalDate) + ' to ' + (result.departureDate || review.departureDate)],
+            ['Check-in / check-out', [result.checkInTime, result.checkOutTime].filter(Boolean).join(' / ')],
+            ['Guests', adults + ' adults, ' + children + ' children'],
+            ['Guest', name],
+            ['Email', result.primaryEmail || review.email],
+            ['Payment card ending', review.cardLastFour],
+            ['Total', money(result.totalAmount)],
+            ['Deposit due', money(result.depositDue)],
+            ['Policy', result.policyDescription && result.policyDescription.replace(/\s+/g, ' ').trim()],
+            ['Master confirmation code',
+                result.masterConfirmationCode && result.masterConfirmationCode !== result.confirmationCode
+                    ? result.masterConfirmationCode : null]
+        ];
+        return lines.filter(([, value]) => value !== null && value !== undefined && String(value).trim() !== '');
+    }
+    /* Replace the review card with a summary of the confirmed booking. Text only, nothing from CRS is parsed as HTML. */
+    function showBookingConfirmed(card, review, result) {
+        card.replaceChildren();
+        card.classList.add('booking-confirmed');
+        card.setAttribute('aria-label', 'Booking confirmed');
+        const title = document.createElement('h3');
+        title.textContent = 'Booking confirmed';
+        card.appendChild(title);
+        for (const [label, value] of bookingSummaryLines(result, review)) {
+            const p = document.createElement('p');
+            if (label === 'Confirmation code') p.className = 'booking-code';
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(String(value)));
+            card.appendChild(p);
+        }
+    }
+    async function showBookingReview(caller, env, props) {
+        const query = new URLSearchParams({caller, env});
+        if (props) query.set('propertyCodes', props);
+        const response = await fetch('/api/bookings/pending?' + query, {cache: 'no-store'});
+        if (response.status === 204) return;
+        if (!response.ok) throw new Error('Booking review returned HTTP ' + response.status);
+        // Older server versions returned 200 with no body when no draft existed.
+        const body = await response.text();
+        if (!body.trim()) return;
+        const review = JSON.parse(body);
+        if (!review) return;
+        const selectedEnv = $('env').value;
+        if (($('acct').value.trim() || 'guest') !== caller || $('props').value.trim() !== props || selectedEnv !== env) return;
+        clearConfirmation();
+        const card = document.createElement('section');
+        confirmationCard = card;
+        card.className = 'msg bot';
+        card.setAttribute('aria-label', 'Review booking before confirmation');
+        function line(label, value) {
+            const el = document.createElement('p');
+            el.textContent = label + ': ' + (value ?? 'Not supplied');
+            card.appendChild(el);
+        }
+        const title = document.createElement('h3');
+        title.textContent = 'Review your booking'; card.appendChild(title);
+        line('Property / room / rate', [review.propertyCode, review.roomCode, review.ratePlanCode].join(' / '));
+        line('Stay', review.arrivalDate + ' to ' + review.departureDate);
+        line('Guests', review.adults + ' adults, ' + review.children + ' children');
+        line('Guest', review.guest.firstName + ' ' + review.guest.lastName);
+        line('Address', [review.guest.addressLine1, review.guest.addressLine2, review.guest.state,
+            review.guest.zipCode, review.guest.country].filter(Boolean).join(', '));
+        line('Phone', review.guest.phoneNumber);
+        line('Email', review.email);
+        line('Payment card ending', review.cardLastFour);
+        line('Room subtotal', review.roomTotal.toFixed(2));
+        line('Taxes / fees returned by hotel', review.policy.totalTax.toFixed(2));
+        for (const tax of review.policy.taxBreakdown || []) {
+            line(tax.name + (tax.isPayAtHotel ? ' (pay at hotel)' : ''), tax.amount);
+        }
+        line('Room + returned taxes / fees', (review.roomTotal + review.policy.totalTax).toFixed(2));
+        line('Currency', review.currency);
+        line('Deposit', review.policy.depositAmount + ' ' + review.policy.depositAmountType);
+        line('Cancellation terms', review.policy.cancelDescription);
+        line('Confirm before', new Date(review.expiresAt).toLocaleString());
+        const status = document.createElement('p'); status.setAttribute('role', 'status'); card.appendChild(status);
+        const confirm = document.createElement('button'); confirm.type = 'button'; confirm.textContent = 'Confirm booking';
+        confirm.addEventListener('click', async event => {
+            if (!event.isTrusted) return;
+            if (Date.now() >= Date.parse(review.expiresAt)) {
+                status.textContent = 'Confirmation expired. Prepare a new booking draft.'; confirm.disabled = true; return;
+            }
+            confirm.disabled = true; status.textContent = 'Submitting booking…';
+            try {
+                const res = await fetch('/api/bookings/' + encodeURIComponent(review.draftId) + '/confirm?' + query, {
+                    method: 'POST', headers: {'Content-Type': 'application/json', 'X-Booking-Action': 'booking-confirmation'},
+                    body: JSON.stringify({confirmationToken: review.confirmationToken})
+                });
+                if (res.status === 422) {
+                    // The reservation system rejected the request, so nothing was booked. The draft is spent.
+                    review.confirmationToken = null;
+                    status.textContent = 'Nothing was booked: the reservation system rejected the request. Ask Lumen to prepare the booking again.';
+                    return;
+                }
+                if (res.status === 409) { offerStatusCheck(); return; }
+                if (!res.ok) {
+                    status.textContent = 'Booking was not confirmed (' + res.status + '). Check existing reservations before retrying; prepare a fresh draft if details changed or expired.';
+                    return;
+                }
+                const result = await res.json();
+                review.confirmationToken = null;
+                if (!result || !result.confirmationCode) {
+                    status.textContent = 'The booking was accepted but no confirmation code came back. Check existing reservations before trying again.';
+                    return;
+                }
+                // The summary stays in the chat, so stop tracking the card: the next message must not remove it.
+                if (confirmationCard === card) confirmationCard = null;
+                showBookingConfirmed(card, review, result);
+                chat.scrollTop = chat.scrollHeight;
+                if (window.refreshPaymentStatus) window.refreshPaymentStatus();
+            } catch {
+                offerStatusCheck();
+            }
+        });
+        // After an unknown outcome the app compares the reservation system with the list taken before
+        // the attempt. Only the guest can release the hold, and only after a "nothing found" answer.
+        function bookingAction(action) {
+            return fetch('/api/bookings/' + encodeURIComponent(review.draftId) + '/' + action + '?' + query,
+                {method: 'POST', headers: {'X-Booking-Action': 'booking-confirmation'}});
+        }
+        function offerStatusCheck() {
+            review.confirmationToken = null;
+            status.textContent = 'The booking outcome is unknown. Check the reservation system before trying again.';
+            const check = document.createElement('button'); check.type = 'button'; check.textContent = 'Check booking status';
+            check.addEventListener('click', async event => {
+                if (!event.isTrusted) return;
+                check.disabled = true; status.textContent = 'Checking the reservation system…';
+                try {
+                    const r = await bookingAction('reconcile');
+                    if (!r.ok) { status.textContent = 'Could not check the booking (' + r.status + ').'; check.disabled = false; return; }
+                    const out = await r.json();
+                    if (out.outcome === 'BOOKED' && out.result && out.result.confirmationCode) {
+                        check.remove();
+                        if (confirmationCard === card) confirmationCard = null;
+                        showBookingConfirmed(card, review, out.result);
+                        chat.scrollTop = chat.scrollHeight;
+                        if (window.refreshPaymentStatus) window.refreshPaymentStatus();
+                        return;
+                    }
+                    // Show when it was checked, so a repeated answer does not look like a dead button.
+                    status.textContent = out.message + ' (checked ' + new Date().toLocaleTimeString() + ')';
+                    if (out.outcome === 'NOT_FOUND') {
+                        check.remove();
+                        const release = document.createElement('button'); release.type = 'button';
+                        release.textContent = 'Nothing was booked, let me try again';
+                        release.addEventListener('click', async ev => {
+                            if (!ev.isTrusted) return;
+                            release.disabled = true;
+                            try {
+                                const rr = await bookingAction('release');
+                                status.textContent = rr.ok
+                                    ? 'Released. Ask Lumen to prepare the booking again.'
+                                    : 'Could not release this booking (' + rr.status + ').';
+                                if (rr.ok) release.remove(); else release.disabled = false;
+                            } catch { status.textContent = 'Could not release this booking. Try again.'; release.disabled = false; }
+                        });
+                        card.appendChild(release);
+                    } else { check.disabled = false; }
+                } catch { status.textContent = 'Could not check the booking. Try again.'; check.disabled = false; }
+            });
+            card.appendChild(check);
+        }
+        card.appendChild(confirm);
+        chat.appendChild(card); chat.scrollTop = chat.scrollHeight;
+    }
+
+    /* ── Flowcharts: the model writes a ```mermaid block, the page draws it ──
+       Mermaid is bundled at /vendor/mermaid.min.js and loaded on first use.
+       securityLevel 'strict' + htmlLabels:false means labels are drawn as SVG text,
+       never as HTML, so model-written labels cannot inject markup. */
+    let mermaidPromise = null;
+    function loadMermaid() {
+        if (!mermaidPromise) {
+            mermaidPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = '/vendor/mermaid.min.js';
+                s.onload = () => {
+                    window.mermaid.initialize({
+                        startOnLoad: false,
+                        securityLevel: 'strict',
+                        theme: 'base',
+                        flowchart: { htmlLabels: false, curve: 'basis' },
+                        themeVariables: {
+                            primaryColor: '#cef3e5', primaryBorderColor: '#057a50', primaryTextColor: '#1e1e1e',
+                            secondaryColor: '#d9e9ff', tertiaryColor: '#efefff',
+                            lineColor: '#454f8f', fontSize: '13px'
+                        }
+                    });
+                    resolve(window.mermaid);
+                };
+                s.onerror = () => { mermaidPromise = null; reject(new Error('mermaid failed to load')); };
+                document.head.appendChild(s);
+            });
+        }
+        return mermaidPromise;
+    }
+    /* Models often write labels such as C[Determine channel (HWEB / CALLC)]. Mermaid rejects
+       brackets or parentheses inside an unquoted label, so a failed chart is retried once with
+       every node label quoted. Style lines (classDef, class) are left alone. */
+    function repairMermaid(text) {
+        return text.split('\n').map(line => {
+            if (/^\s*(classDef|class|style|linkStyle|flowchart|graph|%%)\b/.test(line)) return line;
+            return line
+                .replace(/\b([A-Za-z][\w-]*)\[(?!")([^\]\n]*)\]/g,
+                    (_, id, label) => id + '["' + label.replace(/"/g, "'") + '"]')
+                .replace(/\b([A-Za-z][\w-]*)\((?!")([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)\)(?=\s*(?:-->|---|-\.|==>|;|$))/g,
+                    (_, id, label) => id + '("' + label.replace(/"/g, "'") + '")');
+        }).join('\n');
+    }
+    async function renderWithRepair(mermaid, id, src) {
+        try {
+            return await mermaid.render(id, src);
+        } catch (first) {
+            document.getElementById('d' + id)?.remove();   // Mermaid leaves a failed render behind
+            const fixed = repairMermaid(src);
+            if (fixed === src) throw first;
+            return await mermaid.render(id + 'r', fixed);
+        }
+    }
+    let flowCount = 0;
+    async function renderDiagrams(target, sources) {
+        if (!target || !sources || sources.length === 0) return;
+        for (const src of sources) {
+            const wrap = document.createElement('div');
+            wrap.className = 'flow-wrap';
+            const id = 'flow-' + (++flowCount);
+            try {
+                const mermaid = await loadMermaid();
+                const { svg } = await renderWithRepair(mermaid, id, src);
+                wrap.innerHTML = svg;
+                // Strict mode HTML-escapes label text (& becomes &amp;). Labels are drawn as SVG text,
+                // so undo the escaping. textContent never parses HTML, so this stays safe.
+                wrap.querySelectorAll('text, tspan').forEach(n => {
+                    if (n.children.length === 0 && n.textContent.includes('&')) {
+                        n.textContent = n.textContent.replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+                            .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+                    }
+                });
+            } catch (e) {
+                // Bad diagram syntax: show the source instead of a broken picture.
+                document.getElementById('d' + id)?.remove();
+                document.getElementById('d' + id + 'r')?.remove();
+                const pre = document.createElement('pre');
+                pre.className = 'flow-src';
+                pre.textContent = src;
+                wrap.appendChild(pre);
+            }
+            target.appendChild(wrap);
+        }
+    }
+    /* ── RAG sources (collapsible list under a bot answer) ──────── */
+    function renderSources(target, sources) {
+        if (!target || !Array.isArray(sources) || sources.length === 0) return;
+        const details = document.createElement('details');
+        details.className = 'rag-sources';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Sources (' + sources.length + ')';
+        details.appendChild(summary);
+        for (const s of sources) {
+            const item = document.createElement('div');
+            item.className = 'rag-source';
+            const name = document.createElement('strong');
+            name.textContent = s.source + (s.score != null ? '  ·  ' + s.score : '') + (s.retrievedBy ? '  ·  ' + s.retrievedBy : '');
+            const text = document.createElement('div');
+            text.className = 'rag-snippet';
+            text.textContent = s.snippet || '';   // textContent: never interpreted as HTML
+            item.appendChild(name);
+            item.appendChild(text);
+            details.appendChild(item);
+        }
+        target.appendChild(details);
+    }
+    /* ── Chat bubble ────────────────────────────────────────────── */
+    function bubble(text, who) {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg-wrap ' + (who === 'me' ? 'me' : 'bot');
+
+        const label = document.createElement('div');
+        label.className = 'msg-who';
+        label.textContent = who === 'me' ? 'You' : 'Lumen';
+
+        const body = document.createElement('div');
+        body.className = 'msg ' + (who === 'me' ? 'me' : 'bot');
+        if (who === 'bot') {
+            body.innerHTML = formatBotText(text);
+        } else {
+            body.textContent = text;
+        }
+
+        wrap.appendChild(label);
+        wrap.appendChild(body);
+        chat.appendChild(wrap);
+        chat.scrollTop = chat.scrollHeight;
+        return body;
+    }
+
+    /* ── Stay Visualizer image ──────────────────────────────────── */
+    function renderImage(bodyEl, prompt) {
+        const wrap = document.createElement('div');
+        wrap.className = 'imgwrap';
+        const note = document.createElement('div');
+        note.className = 'imgloading';
+        note.textContent = 'Generating image…';
+        const img = document.createElement('img');
+        img.className = 'genimg';
+        img.alt = prompt;
+        img.style.display = 'none';
+        img.onload  = () => { note.remove(); img.style.display = 'block'; chat.scrollTop = chat.scrollHeight; };
+        img.onerror = () => { note.textContent = 'Could not generate image.'; };
+        img.src = '/api/loyalty/image?prompt=' + encodeURIComponent(prompt);
+        wrap.appendChild(note);
+        wrap.appendChild(img);
+        bodyEl.appendChild(wrap);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    /* ── Typing indicator ───────────────────────────────────────── */
+    function showTyping() {
+        const el = document.createElement('div');
+        el.className = 'typing-indicator';
+        el.innerHTML =
+            '<span class="typing-label">Lumen</span>' +
+            '<div class="typing-dots">' +
+              '<div class="typing-dot"></div>' +
+              '<div class="typing-dot"></div>' +
+              '<div class="typing-dot"></div>' +
+            '</div>';
+        chat.appendChild(el);
+        chat.scrollTop = chat.scrollHeight;
+        return el;
+    }
+
+    /* ── Send ───────────────────────────────────────────────────── */
+    async function send() {
+        if ($('send').disabled) return;
+        const message = $('msg').value.trim();
+        if (!message) return;
+
+        const caller = $('acct').value.trim() || 'guest';
+        const props  = $('props').value.trim();
+
+        // Single env dropdown drives both the loyalty API env and the PlayerData DB env.
+        // Only LOCAL is available: loyalty API and DB both target localhost.
+        const envVal  = $('env').value;
+        const ENV_MAP = {
+            LOCAL: { api: 'LOCAL', db: 'LOCAL' }
+        };
+        const { api: env, db: dbEnv } = ENV_MAP[envVal] ?? ENV_MAP.LOCAL;
+
+        clearConfirmation();
+        bubble(message, 'me');
+        $('msg').value = '';
+        $('send').disabled = true;
+
+        const typing = showTyping();
+
+        // Build the same URL you'd use in Postman.
+        let url = '/api/loyalty?caller=' + encodeURIComponent(caller)
+                + '&message='            + encodeURIComponent(message)
+                + '&env='                + encodeURIComponent(env)
+                + '&dbEnv='              + encodeURIComponent(dbEnv);
+        if (props) url += '&propertyCodes=' + encodeURIComponent(props);
+
+        try {
+            const res = await fetch(url);
+            if (!res.ok) {
+                const errText = await res.text();
+                typing.remove();
+                const b = bubble('Error ' + res.status + ': ' + errText, 'bot');
+                b.classList.add('err-msg');
+                return;
+            }
+
+            // SSE streaming — read tokens as they arrive, render HTML on completion.
+            const reader  = res.body.getReader();
+            const decoder = new TextDecoder();
+            let sseBuffer   = '';
+            let accumulated = '';
+            let sources     = [];   // RAG chunks the answer was grounded on (sent once by the server)
+            let bodyEl      = null;
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                sseBuffer += decoder.decode(value, { stream: true });
+                const lines = sseBuffer.split('\n');
+                sseBuffer = lines.pop(); // hold the incomplete trailing line
+
+                for (const line of lines) {
+                    if (!line.startsWith('data:')) continue;
+                    const raw = line.slice(5).trim();
+                    if (!raw || raw === '[DONE]') continue;
+                    // Controller wraps each token as {"t":"…"} so spaces survive SSE stripping.
+                    let chunk = '';
+                    try {
+                        const evt = JSON.parse(raw);
+                        if (evt.sources) { sources = evt.sources; continue; }
+                        chunk = evt.t ?? '';
+                    } catch { chunk = raw; }
+                    accumulated += chunk;
+
+                    // On first content, replace the typing indicator with a live bubble.
+                    if (!bodyEl && accumulated.trim()) {
+                        typing.remove();
+                        const wrap = document.createElement('div');
+                        wrap.className = 'msg-wrap bot';
+                        const label = document.createElement('div');
+                        label.className = 'msg-who';
+                        label.textContent = 'Lumen';
+                        bodyEl = document.createElement('div');
+                        bodyEl.className = 'msg bot';
+                        bodyEl.innerHTML = '<em style="color:var(--stone-shadow);font-size:12px">Generating…</em>';
+                        wrap.appendChild(label);
+                        wrap.appendChild(bodyEl);
+                        chat.appendChild(wrap);
+                        chat.scrollTop = chat.scrollHeight;
+                    }
+                }
+            }
+
+            // Stream closed — single final render.
+            if (!bodyEl) typing.remove();
+
+            // Stay Visualizer: extract [[IMAGE: …]] marker if present.
+            let display = accumulated, imgPrompt = null;
+            const m = accumulated.match(/\[\[IMAGE:\s*([\s\S]*?)\]\]/i);
+            if (m) { imgPrompt = m[1].trim(); display = accumulated.replace(m[0], '').trim(); }
+            // Flowcharts: pull ```mermaid blocks out of the text; they are drawn below the answer.
+            const diagrams = [];
+            display = display.replace(/```mermaid\s*([\s\S]*?)```/gi,
+                (_, src) => { diagrams.push(src.trim()); return ''; }).trim();
+            if (bodyEl) {
+                bodyEl.innerHTML = formatBotText(display || (diagrams.length ? '' : '(no response)'));
+                if (imgPrompt) renderImage(bodyEl, imgPrompt);
+                await renderDiagrams(bodyEl, diagrams);
+                renderSources(bodyEl, sources);
+            } else {
+                const b = bubble(display || (diagrams.length ? '' : '(no response)'), 'bot');
+                if (imgPrompt) renderImage(b, imgPrompt);
+                await renderDiagrams(b, diagrams);
+                renderSources(b, sources);
+            }
+            try {
+                await showBookingReview(caller, env, props);
+            } catch (reviewError) {
+                bubble('Your chat reply was received, but the booking review could not be loaded. Please try again.', 'bot');
+                console.error('Booking review failed', reviewError);
+            }
+            chat.scrollTop = chat.scrollHeight;
+
+        } catch (e) {
+            typing.remove();
+            bubble('Request failed: ' + e.message, 'bot');
+        } finally {
+            $('send').disabled = false;
+            $('msg').focus();
+        }
+    }
+
+    /* ── Session management ─────────────────────────────────────── */
+    function newId() {
+        return (crypto.randomUUID && crypto.randomUUID())
+            || ('caller-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+    }
+    function startNewSession() {
+        clearConfirmation();
+        $('acct').value = newId();
+        chat.innerHTML = '';
+        bubble('New session started. How can I help?', 'bot');
+        $('msg').focus();
+    }
+    // Seed a caller ID on load.
+    if (!$('acct').value.trim()) $('acct').value = newId();
+
+    /* ── Env badge sync ─────────────────────────────────────────── */
+    for (const id of ['acct', 'props', 'env']) $(id).addEventListener('change', clearConfirmation);
+    $('env').addEventListener('change', () => {
+        const v = $('env').value;
+        $('dbLabel').textContent  = v;
+        $('envBadge').textContent = v;
+    });
+
+    /* ── Event wiring ───────────────────────────────────────────── */
+    $('newSession').addEventListener('click', startNewSession);
+    $('send').addEventListener('click', send);
+    $('msg').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    document.querySelectorAll('.qchip').forEach(b =>
+        b.addEventListener('click', () => { $('msg').value = b.dataset.q; send(); }));
+
+    /* ── Initial greeting ───────────────────────────────────────── */
+    bubble("Hello! I'm Lumen, your loyalty concierge. Ask me about a player's tier, points, offers, preferences, stay history, or comp night eligibility.", 'bot');
+</script>
+<script>
+    /* ── Payment method ──────────────────────────────────────────────
+       The card never goes through the chat. The number is read here, turned into a token by the
+       tokenizer named in app.payment.tokenizer, and wiped. The server only receives the token,
+       the last four digits and the expiry. The chat only ever sees "card ending 1111". */
+    (() => {
+        const payBtn = $('pay'), dialog = $('payDialog'), form = $('payForm'), status = $('payStatus');
+        let tokenizerName = 'none';
+
+        function luhn(digits) {
+            let sum = 0, dbl = false;
+            for (let i = digits.length - 1; i >= 0; i--) {
+                let d = digits.charCodeAt(i) - 48;
+                if (dbl) { d *= 2; if (d > 9) d -= 9; }
+                sum += d; dbl = !dbl;
+            }
+            return sum % 10 === 0;
+        }
+
+        /* A tokenizer turns the form fields into {token, last4, expMonth, expYear}. */
+        const tokenizers = {
+            /* Local testing only. It makes a fake token in this page; the card number is not sent anywhere.
+               The server accepts mock_ tokens only while app.payment.tokenizer=mock. */
+            mock: {
+                note: 'Test mode: this makes a fake token in your browser and the card number goes nowhere else. '
+                    + 'Use a test card such as 4111 1111 1111 1111.',
+                async tokenize({number, month, year}) {
+                    const digits = number.replace(/\D/g, '');
+                    if (digits.length < 13 || digits.length > 19 || !luhn(digits)) {
+                        throw new Error('That is not a valid card number. Use a test card.');
+                    }
+                    const bytes = crypto.getRandomValues(new Uint8Array(16));
+                    const token = 'mock_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+                    return {token, last4: digits.slice(-4), expMonth: month, expYear: year};
+                }
+            }
+            /* A real provider goes here. Mount its hosted card fields in place of the number input and
+               return {token, last4, expMonth, expYear} from its SDK. Then set app.payment.tokenizer to this name. */
+        };
+
+        function scopeQuery() {
+            const q = new URLSearchParams({caller: $('acct').value.trim() || 'guest', env: $('env').value});
+            const props = $('props').value.trim();
+            if (props) q.set('propertyCodes', props);
+            return q;
+        }
+
+        async function refreshPaymentStatus() {
+            if (!tokenizers[tokenizerName]) {
+                payBtn.disabled = true;
+                payBtn.textContent = 'Payment not set up';
+                payBtn.title = 'Set app.payment.tokenizer (PAYMENT_TOKENIZER=mock for local testing) and restart.';
+                return;
+            }
+            payBtn.disabled = false;
+            payBtn.classList.remove('has-card');
+            payBtn.textContent = 'Add payment method';
+            try {
+                const res = await fetch('/api/payment-methods/current?' + scopeQuery(), {cache: 'no-store'});
+                if (res.status === 200) {
+                    const m = await res.json();
+                    payBtn.textContent = 'Card ending ' + m.last4 + ' (change)';
+                    payBtn.classList.add('has-card');
+                }
+            } catch { /* leave the default label */ }
+        }
+        window.refreshPaymentStatus = refreshPaymentStatus;
+
+        payBtn.addEventListener('click', () => {
+            $('payNote').textContent = tokenizers[tokenizerName].note;
+            status.textContent = '';
+            dialog.showModal();
+            $('payNumber').focus();
+        });
+        $('payCancel').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => form.reset());
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const save = $('paySave');
+            save.disabled = true;
+            status.textContent = 'Saving…';
+            try {
+                const numberInput = $('payNumber');
+                const card = await tokenizers[tokenizerName].tokenize({
+                    number: numberInput.value, month: $('payMonth').value.trim(), year: $('payYear').value.trim()
+                });
+                numberInput.value = '';   // the card number is gone once it has been tokenized
+                const res = await fetch('/api/payment-methods?' + scopeQuery(), {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'X-Booking-Action': 'payment-method'},
+                    body: JSON.stringify(card)
+                });
+                if (!res.ok) {
+                    const detail = await res.json().then(j => j.error).catch(() => null);
+                    throw new Error(detail || 'The server did not accept the payment method (' + res.status + ').');
+                }
+                dialog.close();
+                await refreshPaymentStatus();
+                bubble('Payment method added: card ending ' + card.last4 + '. Tell me when you are ready and I will continue the booking.', 'bot');
+            } catch (e) {
+                status.textContent = e.message || 'The payment method could not be saved.';
+            } finally {
+                save.disabled = false;
+            }
+        });
+
+        for (const id of ['acct', 'props', 'env']) $(id).addEventListener('change', refreshPaymentStatus);
+        $('newSession').addEventListener('click', () => setTimeout(refreshPaymentStatus, 0));
+
+        fetch('/api/payment-methods/config', {cache: 'no-store'})
+            .then(r => r.json())
+            .then(c => { tokenizerName = c.tokenizer || 'none'; })
+            .catch(() => { tokenizerName = 'none'; })
+            .finally(refreshPaymentStatus);
+    })();
+</script>
+</body>
+</html>

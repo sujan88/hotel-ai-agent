@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      # Unit tests and offline RAG checks only. The live RAG eval needs API keys and Qdrant,
+      # so it stays opt-in locally: mvn test -Drag.eval=true
+      - name: Test
+        run: mvn -B -ntp test

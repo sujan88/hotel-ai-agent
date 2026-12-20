@@ -1,0 +1,12 @@
+target/
+.idea/
+.vscode/
+.kiro/
+*.iml
+.DS_Store
+*.bak
+.env
+*.rtf
+*.log
+
+application-local.properties

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1570" width="1280" height="1570" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0f172a"/><stop offset="0.55" stop-color="#312e81"/><stop offset="1" stop-color="#7c3aed"/>
+</linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/>
+</linearGradient>
+<linearGradient id="resp" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#0d9488"/>
+</linearGradient>
+<filter id="sh" x="-5%" y="-10%" width="110%" height="130%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12"/>
+</filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ah_s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1570" rx="0" fill="url(#bg)" stroke="none" stroke-width="0" />
+<rect x="0" y="0" width="1280" height="100" rx="0" fill="url(#hdr)" stroke="none" stroke-width="0" />
+<text x="60" y="48" font-size="34" font-weight="800" fill="#ffffff" text-anchor="start" >hotel-ai-agent</text>
+<text x="60" y="76" font-size="15.5" font-weight="400" fill="#c7d2fe" text-anchor="start" >A guarded, tool-using AI agent for hotel loyalty and booking. Not just a chat app.</text>
+<text x="1220" y="46" font-size="14" font-weight="600" fill="#e0e7ff" text-anchor="end" >Java 17 · Spring Boot · Spring AI</text>
+<text x="1220" y="70" font-size="14" font-weight="400" fill="#c7d2fe" text-anchor="end" >WebFlux SSE · Qdrant · H2 · MySQL · OpenTelemetry</text>
+<rect x="60" y="124" width="1160" height="100" rx="18" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" />
+<text x="82" y="148" font-size="12.5" font-weight="800" fill="#0284c7" text-anchor="start" letter-spacing="1.4">CLIENTS</text>
+<rect x="80" y="152" width="600" height="60" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+<text x="380.0" y="179.0" font-size="16" font-weight="700" fill="#0284c7" text-anchor="middle" >Web chat UIs</text>
+<text x="380.0" y="199.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Loyalty concierge · Player insights · Engineering Q&amp;A · Property Pulse</text>
+<rect x="700" y="152" width="260" height="60" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+<text x="830.0" y="179.0" font-size="16" font-weight="700" fill="#0284c7" text-anchor="middle" >Booking review</text>
+<text x="830.0" y="199.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Review · confirm · tokenised card</text>
+<rect x="980" y="152" width="220" height="60" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+<text x="1090.0" y="179.0" font-size="16" font-weight="700" fill="#0284c7" text-anchor="middle" >MCP clients</text>
+<text x="1090.0" y="199.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Claude Desktop, other agents</text>
+<line x1="640" y1="226" x2="640" y2="248" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="60" y="250" width="1160" height="104" rx="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+<text x="82" y="274" font-size="12.5" font-weight="800" fill="#4f46e5" text-anchor="start" letter-spacing="1.4">API LAYER · Spring Boot + WebFlux, token streaming over SSE</text>
+<rect x="82" y="296" width="130" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="147.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >/api/loyalty</text>
+<rect x="228" y="296" width="156" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="306.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >/api/playerdata</text>
+<rect x="400" y="296" width="134" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="467.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >/api/insights</text>
+<rect x="550" y="296" width="240" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="670.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >/api/bookings  confirm · release</text>
+<rect x="806" y="296" width="164" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="888.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >MCP server (SSE)</text>
+<rect x="986" y="296" width="100" height="32" rx="16.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+<text x="1036.0" y="316.5" font-size="12.5" font-weight="600" fill="#4f46e5" text-anchor="middle" >/api/pulse</text>
+<line x1="640" y1="364" x2="640" y2="398" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="60" y="402" width="1160" height="100" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+<text x="82" y="426" font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="start" letter-spacing="1.4">REQUEST GUARDRAILS · before any model call</text>
+<rect x="80" y="442" width="360" height="48" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="260.0" y="463.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Input guardrail</text>
+<text x="260.0" y="483.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Blocks prompt-injection patterns</text>
+<rect x="460" y="442" width="360" height="48" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="640.0" y="463.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Rate limit</text>
+<text x="640.0" y="483.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >30 requests per minute per conversation</text>
+<rect x="840" y="442" width="360" height="48" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="1020.0" y="463.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Token budget</text>
+<text x="1020.0" y="483.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >500k tokens per conversation</text>
+<line x1="640" y1="512" x2="640" y2="546" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="60" y="550" width="1160" height="214" rx="18" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8" />
+<text x="82" y="574" font-size="12.5" font-weight="800" fill="#9333ea" text-anchor="start" letter-spacing="1.4">AGENT ORCHESTRATION · Spring AI ChatClient with an advisor chain</text>
+<rect x="80" y="590" width="360" height="70" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6" />
+<text x="260.0" y="622.0" font-size="16" font-weight="700" fill="#9333ea" text-anchor="middle" >Prompt templates</text>
+<text x="260.0" y="642.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >System prompt, session context, card rules</text>
+<rect x="460" y="590" width="360" height="70" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6" />
+<text x="640.0" y="622.0" font-size="16" font-weight="700" fill="#9333ea" text-anchor="middle" >Chat memory</text>
+<text x="640.0" y="642.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Persistent in H2, 40-message window</text>
+<rect x="840" y="590" width="360" height="70" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6" />
+<text x="1020.0" y="622.0" font-size="16" font-weight="700" fill="#9333ea" text-anchor="middle" >Tool-calling loop</text>
+<text x="1020.0" y="642.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Capped at 8 rounds per message</text>
+<rect x="80" y="676" width="1120" height="70" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
+<text x="640" y="701" font-size="16" font-weight="700" fill="#6d28d9" text-anchor="middle" >Tool Guard</text>
+<text x="640" y="723" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Every tool carries a risk label (READ, WRITE, PAYMENT). Payment tools are off by default. Every call is audited and timed.</text>
+<line x1="240" y1="764" x2="240" y2="800" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)" marker-start="url(#ah_s)"/>
+<line x1="640" y1="764" x2="640" y2="800" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)" marker-start="url(#ah_s)"/>
+<line x1="1040" y1="764" x2="1040" y2="800" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)" marker-start="url(#ah_s)"/>
+<rect x="60" y="804" width="360" height="270" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" filter="url(#sh)"/>
+<text x="80" y="836" font-size="18" font-weight="800" fill="#0d9488" text-anchor="start" >LLM provider</text>
+<text x="80" y="858" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start" >Reasoning and tool selection</text>
+<circle cx="86" cy="888" r="4" fill="#0d9488"/>
+<text x="100" y="892" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >OpenAI chat and embeddings</text>
+<circle cx="86" cy="914" r="4" fill="#0d9488"/>
+<text x="100" y="918" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Any OpenAI-compatible endpoint</text>
+<circle cx="86" cy="940" r="4" fill="#0d9488"/>
+<text x="100" y="944" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Retry with exponential backoff</text>
+<circle cx="86" cy="966" r="4" fill="#0d9488"/>
+<text x="100" y="970" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Streamed token-usage accounting</text>
+<rect x="76" y="1004" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#0d9488" stroke-width="1.2" />
+<text x="240.0" y="1022.5" font-size="12.5" font-weight="600" fill="#0d9488" text-anchor="middle" >OpenAI chat API</text>
+<rect x="76" y="1038" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#0d9488" stroke-width="1.2" />
+<text x="240.0" y="1056.5" font-size="12.5" font-weight="600" fill="#0d9488" text-anchor="middle" >OpenAI embeddings API</text>
+<rect x="460" y="804" width="360" height="270" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="480" y="836" font-size="18" font-weight="800" fill="#d97706" text-anchor="start" >Domain tools (45+)</text>
+<text x="480" y="858" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start" >Typed @Tool methods, scoped per caller</text>
+<circle cx="486" cy="888" r="4" fill="#d97706"/>
+<text x="500" y="892" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Loyalty: player, offers, availability</text>
+<circle cx="486" cy="914" r="4" fill="#d97706"/>
+<text x="500" y="918" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Player data: preferences, comps, stays</text>
+<circle cx="486" cy="940" r="4" fill="#d97706"/>
+<text x="500" y="944" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Insights: read-only SQL with validator</text>
+<circle cx="486" cy="966" r="4" fill="#d97706"/>
+<text x="500" y="970" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Booking: draft, confirm token, reconcile</text>
+<rect x="476" y="1004" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#d97706" stroke-width="1.2" />
+<text x="640.0" y="1022.5" font-size="12.5" font-weight="600" fill="#d97706" text-anchor="middle" >Loyalty API: in-memory mock or HTTP</text>
+<rect x="476" y="1038" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#d97706" stroke-width="1.2" />
+<text x="640.0" y="1056.5" font-size="12.5" font-weight="600" fill="#d97706" text-anchor="middle" >MySQL player data (optional)</text>
+<rect x="860" y="804" width="360" height="270" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="836" font-size="18" font-weight="800" fill="#16a34a" text-anchor="start" >Hybrid RAG</text>
+<text x="880" y="858" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start" >Grounded answers with sources</text>
+<circle cx="886" cy="888" r="4" fill="#16a34a"/>
+<text x="900" y="892" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Vector search (Qdrant)</text>
+<circle cx="886" cy="914" r="4" fill="#16a34a"/>
+<text x="900" y="918" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >BM25 keyword search (Lucene)</text>
+<circle cx="886" cy="940" r="4" fill="#16a34a"/>
+<text x="900" y="944" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Reciprocal Rank Fusion merge</text>
+<circle cx="886" cy="966" r="4" fill="#16a34a"/>
+<text x="900" y="970" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start" >Cohere rerank (optional)</text>
+<rect x="876" y="1004" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" />
+<text x="1040.0" y="1022.5" font-size="12.5" font-weight="600" fill="#16a34a" text-anchor="middle" >Qdrant vector store</text>
+<rect x="876" y="1038" width="328" height="28" rx="14.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" />
+<text x="1040.0" y="1056.5" font-size="12.5" font-weight="600" fill="#16a34a" text-anchor="middle" >Policy KB + Engineering KB</text>
+<line x1="240" y1="1074" x2="240" y2="1110" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="640" y1="1074" x2="640" y2="1110" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="1040" y1="1074" x2="1040" y2="1110" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="60" y="1114" width="1160" height="102" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+<text x="82" y="1138" font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="start" letter-spacing="1.4">OUTPUT GUARDRAILS · before the user sees anything</text>
+<rect x="80" y="1154" width="265" height="50" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="212.5" y="1176.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Card and SSN masking</text>
+<text x="212.5" y="1196.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Luhn-checked, works across stream</text>
+<rect x="365" y="1154" width="265" height="50" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="497.5" y="1176.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Grounding check</text>
+<text x="497.5" y="1196.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Flags amounts/dates not from tools</text>
+<rect x="650" y="1154" width="265" height="50" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="782.5" y="1176.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Source citations</text>
+<text x="782.5" y="1196.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >RAG sources sent with the answer</text>
+<rect x="935" y="1154" width="265" height="50" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+<text x="1067.5" y="1176.0" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle" >Usage audit</text>
+<text x="1067.5" y="1196.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Tokens counted per conversation</text>
+<line x1="640" y1="1226" x2="640" y2="1258" stroke="#64748b" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="390" y="1262" width="500" height="56" rx="28" fill="url(#resp)" stroke="#15803d" stroke-width="1.5" filter="url(#sh)"/>
+<text x="640" y="1296" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" >Streamed response (SSE) to the chat UI</text>
+<rect x="60" y="1352" width="1160" height="130" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+<text x="82" y="1376" font-size="12.5" font-weight="800" fill="#2563eb" text-anchor="start" letter-spacing="1.4">CROSS-CUTTING OBSERVABILITY AND AUDIT</text>
+<rect x="80" y="1388" width="265" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+<text x="212.5" y="1410.0" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle" >Micrometer metrics</text>
+<text x="212.5" y="1430.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Scraped by Prometheus</text>
+<rect x="365" y="1388" width="265" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+<text x="497.5" y="1410.0" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle" >Grafana dashboards</text>
+<text x="497.5" y="1430.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Latency, tokens, blocked requests</text>
+<rect x="650" y="1388" width="265" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+<text x="782.5" y="1410.0" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle" >OpenTelemetry</text>
+<text x="782.5" y="1430.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Distributed traces over OTLP</text>
+<rect x="935" y="1388" width="265" height="50" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+<text x="1067.5" y="1410.0" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle" >Audit trails</text>
+<text x="1067.5" y="1430.0" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Tool calls and bookings in DB</text>
+<text x="640" y="1465" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle" >Counters: ai_limit_blocks_total · ai_output_flags_total · token usage per conversation</text>
+<rect x="60" y="1500" width="1160" height="54" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="82" y="1524" font-size="12.5" font-weight="800" fill="#475569" text-anchor="start" letter-spacing="1.4"></text>
+<text x="80" y="1522" font-size="12.5" font-weight="800" fill="#475569" text-anchor="start" letter-spacing="1.4">ENGINEERING QUALITY</text>
+<rect x="280" y="1510" width="160" height="34" rx="17.0" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+<text x="360.0" y="1531.5" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle" >242 automated tests</text>
+<rect x="454" y="1510" width="210" height="34" rx="17.0" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+<text x="559.0" y="1531.5" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle" >RAG golden-set evaluation</text>
+<rect x="678" y="1510" width="250" height="34" rx="17.0" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+<text x="803.0" y="1531.5" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle" >Tool risk labels checked at startup</text>
+<rect x="942" y="1510" width="230" height="34" rx="17.0" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+<text x="1057.0" y="1531.5" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle" >Offline CI on GitHub Actions</text>
+</svg>
